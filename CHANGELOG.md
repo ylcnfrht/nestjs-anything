@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] – 2026-12-21
+
+Shorter README; the details moved to `docs/`. No code change.
+
 ## [0.1.1] – 2026-12-21
 
 README only: shorter credit and example descriptions. No code change.
@@ -59,5 +63,6 @@ First public release.
 - `examples/express-to-nest`: a real NestJS app ported from the Express example; `scripts/try-port.mjs` records the Express app, adds traps and gates the NestJS port (27/27, 40/40 held-out).
 - 24 runnable example apps and `scripts/try-examples.mjs`, which checks the whole loop against each of them.
 
+[0.1.2]: https://github.com/ylcnfrht/nestjs-anything/releases/tag/v0.1.2
 [0.1.1]: https://github.com/ylcnfrht/nestjs-anything/releases/tag/v0.1.1
 [0.1.0]: https://github.com/ylcnfrht/nestjs-anything/releases/tag/v0.1.0

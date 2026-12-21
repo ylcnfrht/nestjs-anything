@@ -3,7 +3,7 @@ import { closeOf, join, pyBlockEnd, rubyBlockEnd } from './text.mjs';
 
 // Each analyzer: (sources: [absFile, text][]) -> [{ method, path, file, start, end, handler? }]
 // Paths keep the framework's syntax; analyze() normalizes them. Handlers are resolved by definition().
-// shortcut: pattern-based, literal paths only; see README "Limits" for what each one misses.
+// shortcut: pattern-based, literal paths only; see docs/limits.md for what each one misses.
 
 const strs = (s) => [...s.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
 
