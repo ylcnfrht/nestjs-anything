@@ -1,0 +1,1 @@
+{ "framework": "echo", "setup": ["go mod tidy", "go build -o demo-bin ."], "start": "./demo-bin", "timeout": 30, "requests": [["GET","/health"],["GET","/v1/users/1"],["GET","/v1/users/2"],["DELETE","/v1/users/1"],["GET","/nope",null,"unrouted"]] }

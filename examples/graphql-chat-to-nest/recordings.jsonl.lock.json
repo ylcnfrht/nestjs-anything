@@ -1,0 +1,8 @@
+{
+  "lines": 310,
+  "sha256": "d3907311b30bd1e756a524b24d8cde250c885e2e0fede253c8c402259835e3b1",
+  "target": "http://127.0.0.1:52042",
+  "legacy": "../graphql-chat-legacy",
+  "sourceHash": "389c9481acf35dd38fa4f43e7c7655b3fcd1a1127405038b87383273de561894",
+  "lockedAt": "2026-12-18T18:58:20.651Z"
+}

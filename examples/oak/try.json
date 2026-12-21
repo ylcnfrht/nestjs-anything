@@ -1,0 +1,2 @@
+{ "framework": "oak", "start": "deno run -A main.ts", "timeout": 90,
+  "requests": [["GET","/api/users"],["GET","/api/users/1"],["GET","/api/users/99"],["GET","/nope",null,"unrouted"]] }

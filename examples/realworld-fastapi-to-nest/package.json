@@ -1,0 +1,33 @@
+{
+  "name": "example-realworld-fastapi-to-nest",
+  "private": true,
+  "description": "nsidnev/fastapi-realworld-example-app (commit 029eb77) ported to NestJS + Drizzle, proven equal by `nestjs-anything gate` (see scripts/try-realworld-fastapi.mjs)",
+  "scripts": {
+    "build": "tsc -p . && cp src/business/slug/transliteration.bin dist/business/slug/",
+    "start": "node dist/main.js",
+    "start:dev": "npm run build && node dist/main.js",
+    "db:pull": "drizzle-kit pull"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.7.3",
+    "@nestjs/core": "^12.7.3",
+    "@nestjs/jwt": "^12.0.5",
+    "@nestjs/platform-express": "^12.7.3",
+    "bcrypt": "^6.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.1.2"
+  }
+}

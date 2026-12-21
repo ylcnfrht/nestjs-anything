@@ -1,0 +1,8 @@
+{
+  "lines": 679,
+  "sha256": "4bd95a6bea3b20079bfb532c91a19bf0f910396333e775a652a0e1ad879b37a8",
+  "target": "http://127.0.0.1:18080",
+  "legacy": "../realworld-spring-legacy",
+  "sourceHash": "a84777c5156294dd5678b8feef54687007774e5a56284016f1767a3c59207eca",
+  "lockedAt": "2026-12-18T16:52:42.255Z"
+}

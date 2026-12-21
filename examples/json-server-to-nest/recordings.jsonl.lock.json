@@ -1,0 +1,8 @@
+{
+  "lines": 634,
+  "sha256": "8e26a5030ab925baeb4a94b8bf2dc62c5889e7ee52f2992f3617ea722f9e6810",
+  "target": "http://127.0.0.1:3901",
+  "legacy": "../json-server-legacy",
+  "sourceHash": "8aa9114e4ba406f9bb08e28f31fd5934a870e63993562fd5df776c2839c7aac9",
+  "lockedAt": "2026-12-18T09:19:06.244Z"
+}

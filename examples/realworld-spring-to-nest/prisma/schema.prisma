@@ -1,0 +1,89 @@
+// Introspected with `prisma db pull` from the legacy app's own empty database (prisma/legacy-empty.db, created
+// by its Flyway migration V1__create_tables.sql). Never migrated: the Nest app works on the legacy schema as is.
+// Hand edits after the pull, all Prisma-side only (the database is not altered):
+// - ids are `String @id` instead of `String? @id`: SQLite allows NULL in a varchar primary key, so the pull
+//   marked these models @@ignore; the legacy app never writes a NULL id.
+// - follows and article_tags have no key in the database; @@id names the pair the legacy app keeps unique by
+//   checking before it inserts.
+// - no relations: the legacy schema has no foreign keys (joins are done in the repositories).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model article_favorites {
+  article_id String
+  user_id    String
+
+  @@id([article_id, user_id])
+}
+
+model article_tags {
+  article_id String
+  tag_id     String
+
+  @@id([article_id, tag_id])
+}
+
+model articles {
+  id          String   @id
+  user_id     String?
+  slug        String?  @unique(map: "sqlite_autoindex_articles_2")
+  title       String?
+  description String?
+  body        String?
+  created_at  DateTime
+  updated_at  DateTime @default(now())
+}
+
+model comments {
+  id         String   @id
+  body       String?
+  article_id String?
+  user_id    String?
+  created_at DateTime
+  updated_at DateTime @default(now())
+}
+
+model follows {
+  user_id   String
+  follow_id String
+
+  @@id([user_id, follow_id])
+}
+
+model tags {
+  id   String @id
+  name String
+}
+
+model users {
+  id       String  @id
+  username String? @unique(map: "sqlite_autoindex_users_2")
+  password String?
+  email    String? @unique(map: "sqlite_autoindex_users_3")
+  bio      String?
+  image    String?
+}
+
+// The legacy app's Flyway bookkeeping, not used here.
+model flyway_schema_history {
+  installed_rank Int     @id
+  version        String?
+  description    String
+  type           String
+  script         String
+  checksum       Int?
+  installed_by   String
+  installed_on   String  @default("strftime('%Y-%m-%d %H:%M:%f','now')")
+  execution_time Int
+  success        Boolean
+
+  @@index([success], map: "flyway_schema_history_s_idx")
+  @@ignore
+}

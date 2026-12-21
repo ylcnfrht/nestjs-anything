@@ -1,0 +1,2 @@
+{ "framework": "spring", "setup": ["mvn -q -DskipTests package"], "start": "java -jar target/demo.jar", "env": { "SERVER_PORT": "${PORT}", "SERVER_ADDRESS": "127.0.0.1" }, "timeout": 120,
+  "requests": [["GET","/api/users"],["GET","/api/users/1"],["GET","/api/users/99"],["POST","/api/users",{"name":"Grace"}],["DELETE","/api/users/2"],["GET","/nope",null,"unrouted"]] }

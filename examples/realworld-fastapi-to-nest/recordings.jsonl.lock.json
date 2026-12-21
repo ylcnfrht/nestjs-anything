@@ -1,0 +1,8 @@
+{
+  "lines": 583,
+  "sha256": "e4486133ef3c1f951812835a8c05dba85c88c4618d822384d5fb8ad0cc193185",
+  "target": "http://127.0.0.1:8701",
+  "legacy": "../realworld-fastapi-legacy",
+  "sourceHash": "ad57013681eeaaa6d736ec6ddfcfce1e7e638f7b534314c3627af2cf5d0d36e5",
+  "lockedAt": "2026-12-18T13:50:22.857Z"
+}

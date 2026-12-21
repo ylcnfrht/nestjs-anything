@@ -1,0 +1,23 @@
+{
+  "name": "example-graphql-chat-to-nest",
+  "private": true,
+  "description": "gqlgen's chat example (v0.17.98, commit 19830bc; examples/graphql-chat-legacy) ported to NestJS: queries, mutations and subscriptions over WebSocket (both protocols) and SSE, proven equal by `nestjs-anything gate` (see scripts/try-graphql-subscriptions.mjs)",
+  "scripts": { "build": "tsc -p .", "start": "node dist/main.js" },
+  "dependencies": {
+    "@nestjs/common": "^12.7.2",
+    "@nestjs/core": "^12.7.2",
+    "@nestjs/graphql": "^14.2.2",
+    "@nestjs/platform-express": "^12.7.2",
+    "express": "^5.3.0",
+    "graphql": "^16.15.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.5.12",
+    "typescript": "^6.0.3"
+  }
+}

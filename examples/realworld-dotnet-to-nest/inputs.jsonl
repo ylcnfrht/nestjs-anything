@@ -1,0 +1,380 @@
+{"name":"postman: Register","method":"POST","path":"/api/users","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\", \"password\":\"Synthetic-pass-1\", \"username\":\"conduit_tester\"}}"}
+{"name":"postman: Login","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\", \"password\":\"Synthetic-pass-1\"}}"}
+{"name":"postman: Login and Remember Token","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\", \"password\":\"Synthetic-pass-1\"}}","save":{"token":"user.token"}}
+{"name":"postman: Current User","method":"GET","path":"/api/user","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Update User","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\"}}"}
+{"name":"postman: Verify Update User Persisted","method":"GET","path":"/api/user","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: All Articles","method":"GET","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Articles by Author","method":"GET","path":"/api/articles?author=johnjacob","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Articles Favorited by Username","method":"GET","path":"/api/articles?favorited=conduit_tester","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Articles by Tag","method":"GET","path":"/api/articles?tag=dragons","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Create Article","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"How to train your dragon\", \"description\":\"Ever wonder how?\", \"body\":\"Very carefully.\", \"tagList\":[\"training\", \"dragons\"]}}","save":{"slug":"article.slug"}}
+{"name":"postman: Create Second Article","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\n  \"article\": {\n    \"title\": \"Second article for pagination test\",\n    \"description\": \"A second article to test articlesCount\",\n    \"body\": \"This article exists to verify pagination counts\",\n    \"tagList\": [\n      \"testing\"\n    ]\n  }\n}","save":{"slug2":"article.slug"}}
+{"name":"postman: All Articles with limit (articlesCount pagination check)","method":"GET","path":"/api/articles?limit=1","headers":{}}
+{"name":"postman: All Articles with offset (articlesCount still total)","method":"GET","path":"/api/articles?limit=1&offset=1","headers":{}}
+{"name":"postman: Delete Second Article (pagination cleanup)","method":"DELETE","path":"/api/articles/{{slug2}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"postman: Feed","method":"GET","path":"/api/articles/feed","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: All Articles","method":"GET","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: All Articles with auth","method":"GET","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Articles by Author","method":"GET","path":"/api/articles?author=conduit_tester","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Articles by Author with auth","method":"GET","path":"/api/articles?author=conduit_tester","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Single Article by slug","method":"GET","path":"/api/articles/{{slug}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Articles by Tag","method":"GET","path":"/api/articles?tag=dragons","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Update Article","method":"PUT","path":"/api/articles/{{slug}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"article\":{\"body\":\"With two hands\"}}"}
+{"name":"postman: Favorite Article","method":"POST","path":"/api/articles/{{slug}}/favorite","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Articles Favorited by Username","method":"GET","path":"/api/articles?favorited=conduit_tester","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Articles Favorited by Username with auth","method":"GET","path":"/api/articles?favorited=conduit_tester","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Unfavorite Article","method":"DELETE","path":"/api/articles/{{slug}}/favorite","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Verify Unfavorite Persisted","method":"GET","path":"/api/articles/{{slug}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Create Comment for Article","method":"POST","path":"/api/articles/{{slug}}/comments","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"comment\":{\"body\":\"Thank you so much!\"}}","save":{"commentId":"comment.id"}}
+{"name":"postman: All Comments for Article","method":"GET","path":"/api/articles/{{slug}}/comments","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: All Comments for Article without login","method":"GET","path":"/api/articles/{{slug}}/comments","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Delete Comment for Article","method":"DELETE","path":"/api/articles/{{slug}}/comments/{{commentId}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Verify Comment Deleted","method":"GET","path":"/api/articles/{{slug}}/comments","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Delete Article","method":"DELETE","path":"/api/articles/{{slug}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Register Celeb","method":"POST","path":"/api/users","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"celeb_conduit_tester@example.test\", \"password\":\"Synthetic-pass-1\", \"username\":\"celeb_conduit_tester\"}}"}
+{"name":"postman: Profile","method":"GET","path":"/api/profiles/celeb_conduit_tester","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Follow Profile","method":"POST","path":"/api/profiles/celeb_conduit_tester/follow","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\"}}"}
+{"name":"postman: Unfollow Profile","method":"DELETE","path":"/api/profiles/celeb_conduit_tester/follow","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Verify Unfollow Persisted","method":"GET","path":"/api/profiles/celeb_conduit_tester","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Follow celeb for feed test","method":"POST","path":"/api/profiles/celeb_conduit_tester/follow","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"postman: Celeb login","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\": {\"email\": \"celeb_conduit_tester@example.test\", \"password\": \"Synthetic-pass-1\"}}","save":{"celeb_token":"user.token"}}
+{"name":"postman: Celeb creates article 1","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{celeb_token}}"},"body":"{\"article\": {\"title\": \"Celeb article one\", \"description\": \"First celeb article for feed pagination\", \"body\": \"Content one\"}}","save":{"celeb_slug1":"article.slug"}}
+{"name":"postman: Celeb creates article 2","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{celeb_token}}"},"body":"{\"article\": {\"title\": \"Celeb article two\", \"description\": \"Second celeb article for feed pagination\", \"body\": \"Content two\"}}","save":{"celeb_slug2":"article.slug"}}
+{"name":"postman: Feed with limit (pagination check)","method":"GET","path":"/api/articles/feed?limit=1","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"postman: Feed with offset (pagination check)","method":"GET","path":"/api/articles/feed?limit=1&offset=1","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"postman: Celeb delete article 1","method":"DELETE","path":"/api/articles/{{celeb_slug1}}","headers":{"content-type":"application/json","authorization":"Token {{celeb_token}}"}}
+{"name":"postman: Celeb delete article 2","method":"DELETE","path":"/api/articles/{{celeb_slug2}}","headers":{"content-type":"application/json","authorization":"Token {{celeb_token}}"}}
+{"name":"postman: Unfollow celeb (cleanup)","method":"DELETE","path":"/api/profiles/celeb_conduit_tester/follow","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"postman: All Tags","method":"GET","path":"/api/tags","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Register - empty username","method":"POST","path":"/api/users","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"neg@test.com\",\"password\":\"negpass\",\"username\":\"\"}}"}
+{"name":"postman: Register - empty email","method":"POST","path":"/api/users","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"\",\"password\":\"negpass\",\"username\":\"neguser\"}}"}
+{"name":"postman: Register - empty password","method":"POST","path":"/api/users","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"neg@test.com\",\"password\":\"\",\"username\":\"neguser\"}}"}
+{"name":"postman: Register - duplicate credentials","method":"POST","path":"/api/users","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\",\"password\":\"anything\",\"username\":\"conduit_tester\"}}"}
+{"name":"postman: Login - empty email","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"\",\"password\":\"pass\"}}"}
+{"name":"postman: Login - empty password","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\",\"password\":\"\"}}"}
+{"name":"postman: Login - wrong password","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\",\"password\":\"wrongpassword123\"}}"}
+{"name":"postman: Current User - no auth","method":"GET","path":"/api/user","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Update User - no auth","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"x@test.com\"}}"}
+{"name":"postman: Create Article - no auth","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"article\":{\"title\":\"No Auth Article\",\"description\":\"desc\",\"body\":\"body\",\"tagList\":[]}}"}
+{"name":"postman: Create Article - empty title","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"\",\"description\":\"desc\",\"body\":\"body\",\"tagList\":[]}}"}
+{"name":"postman: Create Article - empty description","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Some Title\",\"description\":\"\",\"body\":\"body\",\"tagList\":[]}}"}
+{"name":"postman: Create Article - empty body","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Some Title\",\"description\":\"desc\",\"body\":\"\",\"tagList\":[]}}"}
+{"name":"postman: Setup: Create test article","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Negative Test Article\",\"description\":\"For error testing\",\"body\":\"Test body content\",\"tagList\":[\"test\"]}}","save":{"neg_slug":"article.slug"}}
+{"name":"postman: Create Article - duplicate title","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Negative Test Article\",\"description\":\"duplicate\",\"body\":\"duplicate body\",\"tagList\":[]}}"}
+{"name":"postman: Get Article - unknown slug","method":"GET","path":"/api/articles/nonexistent-slug-xxx","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Update Article - no auth","method":"PUT","path":"/api/articles/{{neg_slug}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"article\":{\"body\":\"updated body\"}}"}
+{"name":"postman: Update Article - unknown slug","method":"PUT","path":"/api/articles/nonexistent-slug-xxx","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"article\":{\"body\":\"updated body\"}}"}
+{"name":"postman: Delete Article - no auth","method":"DELETE","path":"/api/articles/{{neg_slug}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Delete Article - unknown slug","method":"DELETE","path":"/api/articles/nonexistent-slug-xxx","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Get Feed - no auth","method":"GET","path":"/api/articles/feed","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Favorite - no auth","method":"POST","path":"/api/articles/{{neg_slug}}/favorite","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Unfavorite - no auth","method":"DELETE","path":"/api/articles/{{neg_slug}}/favorite","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Post Comment - no auth","method":"POST","path":"/api/articles/{{neg_slug}}/comments","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"comment\":{\"body\":\"No auth comment\"}}"}
+{"name":"postman: Post Comment - empty body","method":"POST","path":"/api/articles/{{neg_slug}}/comments","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"comment\":{\"body\":\"\"}}"}
+{"name":"postman: Setup: Create test comment","method":"POST","path":"/api/articles/{{neg_slug}}/comments","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"comment\":{\"body\":\"Test comment for error cases\"}}","save":{"neg_comment_id":"comment.id"}}
+{"name":"postman: Delete Comment - no auth","method":"DELETE","path":"/api/articles/{{neg_slug}}/comments/{{neg_comment_id}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Delete Comment - unknown article","method":"DELETE","path":"/api/articles/nonexistent-slug-xxx/comments/1","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Cleanup: Delete article","method":"DELETE","path":"/api/articles/{{neg_slug}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Get Profile - unknown user","method":"GET","path":"/api/profiles/nonexistent-user-xxx","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Follow - no auth","method":"POST","path":"/api/profiles/celeb_conduit_tester/follow","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Unfollow - no auth","method":"DELETE","path":"/api/profiles/celeb_conduit_tester/follow","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"}}
+{"name":"postman: Setup: Celeb login","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest"},"body":"{\"user\":{\"email\":\"celeb_conduit_tester@example.test\",\"password\":\"Synthetic-pass-1\"}}","save":{"celeb_token":"user.token"}}
+{"name":"postman: Setup: Celeb creates article","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{celeb_token}}"},"body":"{\"article\":{\"title\":\"Celeb Neg Test Article\",\"description\":\"Celeb article for auth testing\",\"body\":\"Celeb body content\",\"tagList\":[\"test\"]}}","save":{"celeb_neg_slug":"article.slug"}}
+{"name":"postman: Delete Article - wrong author","method":"DELETE","path":"/api/articles/{{celeb_neg_slug}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"}}
+{"name":"postman: Update Article - wrong author","method":"PUT","path":"/api/articles/{{celeb_neg_slug}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{token}}"},"body":"{\"article\":{\"body\":\"hijacked body\"}}"}
+{"name":"postman: Cleanup: Celeb deletes article","method":"DELETE","path":"/api/articles/{{celeb_neg_slug}}","headers":{"content-type":"application/json","x-requested-with":"XMLHttpRequest","authorization":"Token {{celeb_token}}"}}
+{"name":"extra: login again","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\",\"password\":\"Synthetic-pass-1\"}}","save":{"token":"user.token"}}
+{"name":"extra: register a reader with a unicode name","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"zoe.reader@example.test\",\"username\":\"zoë_reader\",\"password\":\"Synthetic-pass-2\"}}","save":{"reader":"user.token"}}
+{"name":"extra: register: duplicate username and email (username wins)","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"zoe.reader@example.test\",\"username\":\"zoë_reader\",\"password\":\"Synthetic-pass-9\"}}"}
+{"name":"extra: register: duplicate email only","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"zoe.reader@example.test\",\"username\":\"someone_else\",\"password\":\"Synthetic-pass-9\"}}"}
+{"name":"extra: register: every field missing","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{}}"}
+{"name":"extra: register: every field blank","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"\",\"username\":\"\",\"password\":\"\"}}"}
+{"name":"extra: register: whitespace only","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"   \",\"username\":\" \\t\",\"password\":\"        \"}}"}
+{"name":"extra: register: password 7 chars","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"short@example.test\",\"username\":\"short_pw\",\"password\":\"abcdefg\"}}"}
+{"name":"extra: register: invalid emails","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"not-an-email\",\"username\":\"someone_new\",\"password\":\"Synthetic-pass-9\"}}"}
+{"name":"extra: register: email with two @","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"a@b@example.test\",\"username\":\"someone_new\",\"password\":\"Synthetic-pass-9\"}}"}
+{"name":"extra: register: email ends with @","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"someone@\",\"username\":\"someone_new\",\"password\":\"Synthetic-pass-9\"}}"}
+{"name":"extra: register: username of 257 chars","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"long@example.test\",\"username\":\"uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\",\"password\":\"Synthetic-pass-9\"}}"}
+{"name":"extra: register: email of 321 chars","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee@example.test\",\"username\":\"long_email\",\"password\":\"Synthetic-pass-9\"}}"}
+{"name":"extra: register: null fields","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":null,\"username\":null,\"password\":null}}"}
+{"name":"extra: register: numbers where strings belong","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"num@example.test\",\"username\":42,\"password\":\"Synthetic-pass-9\"}}"}
+{"name":"extra: register: user is null","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":null}"}
+{"name":"extra: register: body without the root key","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"email\":\"a@example.test\",\"username\":\"a\",\"password\":\"x\"}"}
+{"name":"extra: register: property names in other case","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"USER\":{\"Email\":\"case@example.test\",\"USERNAME\":\"case_user\",\"password\":\"Synthetic-pass-4\"}}"}
+{"name":"extra: register: unknown fields are ignored","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"extra@example.test\",\"username\":\"extra_user\",\"password\":\"Synthetic-pass-5\",\"bio\":\"ignored\",\"admin\":true}}"}
+{"name":"extra: register: an array body","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"[1,2]"}
+{"name":"extra: register: malformed JSON","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":"}
+{"name":"extra: register: text/plain body","method":"POST","path":"/api/users","headers":{"content-type":"text/plain"},"body":"hello"}
+{"name":"extra: register: no content type","method":"POST","path":"/api/users","headers":{},"body":"{\"user\":{}}"}
+{"name":"extra: register: empty body","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":""}
+{"name":"extra: login: unknown email","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"nobody@example.test\",\"password\":\"whatever-it-is\"}}"}
+{"name":"extra: login: wrong password","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\",\"password\":\"wrong-password\"}}"}
+{"name":"extra: login: not an email","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"nobody\",\"password\":\"x\"}}"}
+{"name":"extra: login: blank","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"\",\"password\":\"\"}}"}
+{"name":"extra: login: no user","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{}"}
+{"name":"extra: create article 1","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"İstanbul’da Çay & Simit\",\"description\":\"Description 1\",\"body\":\"Body 1\\nwith a second line\",\"tagList\":[\"türkçe\",\"çay\",\"dragons\",\"zeta\",\"alpha\"]}}","save":{"a1":"article.slug"}}
+{"name":"extra: create article 2","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Hello, World. Again?\",\"description\":\"Description 2\",\"body\":\"Body 2\\nwith a second line\",\"tagList\":[\"greeting\"]}}","save":{"a2":"article.slug"}}
+{"name":"extra: create article 3","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Ünïcödé — ☕ coffee notes\",\"description\":\"Description 3\",\"body\":\"Body 3\\nwith a second line\",\"tagList\":[\"☕\",\"alpha\",\"beta\",\"gamma\",\"delta\",\"epsilon\"]}}","save":{"a3":"article.slug"}}
+{"name":"extra: create article 4","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Pagination one\",\"description\":\"Description 4\",\"body\":\"Body 4\\nwith a second line\",\"tagList\":[\"p\",\"q\"]}}","save":{"a4":"article.slug"}}
+{"name":"extra: create article 5","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Pagination two\",\"description\":\"Description 5\",\"body\":\"Body 5\\nwith a second line\",\"tagList\":[]}}","save":{"a5":"article.slug"}}
+{"name":"extra: create article 6","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Pagination three\",\"description\":\"Description 6\",\"body\":\"Body 6\\nwith a second line\",\"tagList\":[\"dragons\"]}}","save":{"a6":"article.slug"}}
+{"name":"extra: create: same slug from different punctuation (-1)","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"hello world. again?\",\"description\":\"d\",\"body\":\"b\",\"tagList\":[]}}"}
+{"name":"extra: create: same title again (-2)","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Hello, World. Again?\",\"description\":\"d\",\"body\":\"b\"}}"}
+{"name":"extra: create: a title with no slug characters","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"☕☕☕\",\"description\":\"d\",\"body\":\"b\"}}","save":{"empty1":"article.slug"}}
+{"name":"extra: create: another one (slug \"-1\")","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"— — —\",\"description\":\"d\",\"body\":\"b\"}}","save":{"empty2":"article.slug"}}
+{"name":"extra: create: a title longer than 45 slug chars","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"A very long title that goes on and on well past the slug limit\",\"description\":\"d\",\"body\":\"b\",\"tagList\":[\"  spaced tag  \",\"UPPER\"]}}"}
+{"name":"extra: create: without tagList","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"No tag list at all\",\"description\":\"d\",\"body\":\"b\"}}"}
+{"name":"extra: create: tagList is a string","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Tag list string\",\"description\":\"d\",\"body\":\"b\",\"tagList\":\"one\"}}"}
+{"name":"extra: create: tagList with a null item","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Null tag\",\"description\":\"d\",\"body\":\"b\",\"tagList\":[\"ok\",null]}}"}
+{"name":"extra: create: title and description blank","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\" \",\"description\":\"\",\"body\":\"b\"}}"}
+{"name":"extra: create: everything missing","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{}}"}
+{"name":"extra: create: article is null","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":null}"}
+{"name":"extra: create: no root key","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"title\":\"x\"}"}
+{"name":"extra: create: duplicate tags","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"article\":{\"title\":\"Reader writes too\",\"description\":\"d\",\"body\":\"b\",\"tagList\":[\"beta\",\"beta\",\"reader\",\"Beta\"]}}","save":{"r1":"article.slug"}}
+{"name":"extra: create: number body","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"article\":{\"title\":\"Numbers as text\",\"description\":7,\"body\":3.5,\"tagList\":[]}}"}
+{"name":"extra: create: anonymous","method":"POST","path":"/api/articles","headers":{"content-type":"application/json"},"body":"{\"article\":{\"title\":\"t\",\"description\":\"d\",\"body\":\"b\"}}"}
+{"name":"extra: list all","method":"GET","path":"/api/articles","headers":{}}
+{"name":"extra: list ?limit=2","method":"GET","path":"/api/articles?limit=2","headers":{}}
+{"name":"extra: list ?limit=2&offset=2","method":"GET","path":"/api/articles?limit=2&offset=2","headers":{}}
+{"name":"extra: list ?offset=4","method":"GET","path":"/api/articles?offset=4","headers":{}}
+{"name":"extra: list ?offset=100","method":"GET","path":"/api/articles?offset=100","headers":{}}
+{"name":"extra: list ?limit=0","method":"GET","path":"/api/articles?limit=0","headers":{}}
+{"name":"extra: list ?limit=-3","method":"GET","path":"/api/articles?limit=-3","headers":{}}
+{"name":"extra: list ?offset=-1","method":"GET","path":"/api/articles?offset=-1","headers":{}}
+{"name":"extra: list ?limit=1000","method":"GET","path":"/api/articles?limit=1000","headers":{}}
+{"name":"extra: list ?limit=abc","method":"GET","path":"/api/articles?limit=abc","headers":{}}
+{"name":"extra: list ?offset=1.5","method":"GET","path":"/api/articles?offset=1.5","headers":{}}
+{"name":"extra: list ?limit=99999999999","method":"GET","path":"/api/articles?limit=99999999999","headers":{}}
+{"name":"extra: list ?limit=","method":"GET","path":"/api/articles?limit=","headers":{}}
+{"name":"extra: list ?limit=1&limit=3","method":"GET","path":"/api/articles?limit=1&limit=3","headers":{}}
+{"name":"extra: list ?tag=%C3%A7ay","method":"GET","path":"/api/articles?tag=%C3%A7ay","headers":{}}
+{"name":"extra: list ?tag=alpha","method":"GET","path":"/api/articles?tag=alpha","headers":{}}
+{"name":"extra: list ?tag=ALPHA","method":"GET","path":"/api/articles?tag=ALPHA","headers":{}}
+{"name":"extra: list ?tag=%20%20","method":"GET","path":"/api/articles?tag=%20%20","headers":{}}
+{"name":"extra: list ?tag=alpha&limit=1&offset=1","method":"GET","path":"/api/articles?tag=alpha&limit=1&offset=1","headers":{}}
+{"name":"extra: list ?author=zo%C3%AB_reader","method":"GET","path":"/api/articles?author=zo%C3%AB_reader","headers":{}}
+{"name":"extra: list ?author=nobody","method":"GET","path":"/api/articles?author=nobody","headers":{}}
+{"name":"extra: list ?tag=dragons&author=conduit_tester","method":"GET","path":"/api/articles?tag=dragons&author=conduit_tester","headers":{}}
+{"name":"extra: list ?Limit=1&TAG=alpha","method":"GET","path":"/api/articles?Limit=1&TAG=alpha","headers":{}}
+{"name":"extra: list with auth","method":"GET","path":"/api/articles?limit=3","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: the article with an empty slug","method":"GET","path":"/api/articles/{{empty2}}","headers":{}}
+{"name":"extra: reader favorites 1","method":"POST","path":"/api/articles/{{a1}}/favorite","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader favorites 1 again","method":"POST","path":"/api/articles/{{a1}}/favorite","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader favorites 3","method":"POST","path":"/api/articles/{{a3}}/favorite","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: author favorites 1","method":"POST","path":"/api/articles/{{a1}}/favorite","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: favorite a missing article","method":"POST","path":"/api/articles/missing-slug/favorite","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: favorite, anonymous","method":"POST","path":"/api/articles/{{a1}}/favorite","headers":{}}
+{"name":"extra: unfavorite something never favorited","method":"DELETE","path":"/api/articles/{{a2}}/favorite","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: unfavorite a missing article","method":"DELETE","path":"/api/articles/missing-slug/favorite","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: favorited by reader","method":"GET","path":"/api/articles?favorited=zo%C3%AB_reader","headers":{}}
+{"name":"extra: favorited by reader, seen by reader","method":"GET","path":"/api/articles?favorited=zo%C3%AB_reader","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: single article with counts","method":"GET","path":"/api/articles/{{a1}}","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: single article, anonymous","method":"GET","path":"/api/articles/{{a1}}","headers":{}}
+{"name":"extra: reader follows the author","method":"POST","path":"/api/profiles/conduit_tester/follow","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader follows the author again","method":"POST","path":"/api/profiles/conduit_tester/follow","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: follow a missing user","method":"POST","path":"/api/profiles/nobody-here/follow","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: follow, anonymous","method":"POST","path":"/api/profiles/conduit_tester/follow","headers":{}}
+{"name":"extra: author follows themselves","method":"POST","path":"/api/profiles/conduit_tester/follow","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: reader feed default","method":"GET","path":"/api/articles/feed","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader feed ?limit=1","method":"GET","path":"/api/articles/feed?limit=1","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader feed ?limit=2","method":"GET","path":"/api/articles/feed?limit=2","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader feed ?limit=3&offset=1","method":"GET","path":"/api/articles/feed?limit=3&offset=1","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader feed ?offset=5","method":"GET","path":"/api/articles/feed?offset=5","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader feed ?limit=0","method":"GET","path":"/api/articles/feed?limit=0","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader feed ?tag=alpha","method":"GET","path":"/api/articles/feed?tag=alpha","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader feed ?author=nobody","method":"GET","path":"/api/articles/feed?author=nobody","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: author feed (follows themselves)","method":"GET","path":"/api/articles/feed?limit=4","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: feed, anonymous","method":"GET","path":"/api/articles/feed","headers":{}}
+{"name":"extra: single article seen by a follower (author.following)","method":"GET","path":"/api/articles/{{a1}}","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: profile of the author, seen by reader","method":"GET","path":"/api/profiles/conduit_tester","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: profile with a unicode name","method":"GET","path":"/api/profiles/zo%C3%AB_reader","headers":{}}
+{"name":"extra: profile names are case-sensitive","method":"GET","path":"/api/profiles/CONDUIT_TESTER","headers":{}}
+{"name":"extra: list seen by a follower","method":"GET","path":"/api/articles?author=conduit_tester&limit=2","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader comments","method":"POST","path":"/api/articles/{{a1}}/comments","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"comment\":{\"body\":\"Çok güzel 👍🏽\"}}","save":{"c1":"comment.id"}}
+{"name":"extra: author comments","method":"POST","path":"/api/articles/{{a1}}/comments","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"comment\":{\"body\":\"Thanks!\"}}","save":{"c2":"comment.id"}}
+{"name":"extra: author comments on article 2","method":"POST","path":"/api/articles/{{a2}}/comments","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"comment\":{\"body\":\"Elsewhere\"}}","save":{"c3":"comment.id"}}
+{"name":"extra: comment: missing body field","method":"POST","path":"/api/articles/{{a1}}/comments","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"comment\":{}}"}
+{"name":"extra: comment: whitespace body","method":"POST","path":"/api/articles/{{a1}}/comments","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"comment\":{\"body\":\"   \"}}"}
+{"name":"extra: comment: comment is null","method":"POST","path":"/api/articles/{{a1}}/comments","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"comment\":null}"}
+{"name":"extra: comment: no root key","method":"POST","path":"/api/articles/{{a1}}/comments","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"body\":\"x\"}"}
+{"name":"extra: comment on a missing article","method":"POST","path":"/api/articles/missing-slug/comments","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"comment\":{\"body\":\"x\"}}"}
+{"name":"extra: comment, anonymous","method":"POST","path":"/api/articles/{{a1}}/comments","headers":{"content-type":"application/json"},"body":"{\"comment\":{\"body\":\"x\"}}"}
+{"name":"extra: comments, anonymous","method":"GET","path":"/api/articles/{{a1}}/comments","headers":{}}
+{"name":"extra: comments, seen by reader","method":"GET","path":"/api/articles/{{a1}}/comments","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: comments of a missing article","method":"GET","path":"/api/articles/missing-slug/comments","headers":{}}
+{"name":"extra: reader deletes the author comment","method":"DELETE","path":"/api/articles/{{a1}}/comments/{{c2}}","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: delete a comment through another article","method":"DELETE","path":"/api/articles/{{a1}}/comments/{{c3}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: author deletes the reader comment","method":"DELETE","path":"/api/articles/{{a1}}/comments/{{c1}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: delete it again","method":"DELETE","path":"/api/articles/{{a1}}/comments/{{c1}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: delete a comment: id is not a number","method":"DELETE","path":"/api/articles/{{a1}}/comments/no-such-comment","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: delete a comment: id 0","method":"DELETE","path":"/api/articles/{{a1}}/comments/0","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: delete a comment on a missing article","method":"DELETE","path":"/api/articles/missing-slug/comments/1","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: delete a comment, anonymous","method":"DELETE","path":"/api/articles/{{a1}}/comments/{{c2}}","headers":{}}
+{"name":"extra: comments after delete","method":"GET","path":"/api/articles/{{a1}}/comments","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: update article title (slug changes)","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Pagination one, renamed!\"}}","save":{"a4":"article.slug"}}
+{"name":"extra: old slug is gone","method":"GET","path":"/api/articles/pagination-one","headers":{}}
+{"name":"extra: update article with empty strings","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"\",\"description\":\"\",\"body\":\"\"}}"}
+{"name":"extra: update article: nulls keep values","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":null,\"description\":null,\"body\":null}}"}
+{"name":"extra: update article: same title, nothing changes","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Pagination one, renamed!\"}}"}
+{"name":"extra: update article: description and body","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"description\":\"New description\",\"body\":\"New body\"}}"}
+{"name":"extra: update article: new tags","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"tagList\":[\"q\",\"new\",\"new\",\"aaa\"]}}"}
+{"name":"extra: update article: tagList null","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"tagList\":null}}"}
+{"name":"extra: update article: tagList cleared","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"tagList\":[]}}"}
+{"name":"extra: reader updates the author article with an invalid tagList (422 before 403)","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"article\":{\"tagList\":null}}"}
+{"name":"extra: reader updates the author article with an unreadable body (422 before 403)","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"article\":{\"title\":1}}"}
+{"name":"extra: update article to a taken slug","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"Pagination two\"}}","save":{"a4":"article.slug"}}
+{"name":"extra: update article: no root key","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"body\":\"x\"}"}
+{"name":"extra: update article: article is null","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":null}"}
+{"name":"extra: update a missing article","method":"PUT","path":"/api/articles/missing-slug","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"body\":\"x\"}}"}
+{"name":"extra: reader updates the author article","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"article\":{\"body\":\"mine now\"}}"}
+{"name":"extra: update, anonymous","method":"PUT","path":"/api/articles/{{a4}}","headers":{"content-type":"application/json"},"body":"{\"article\":{\"body\":\"x\"}}"}
+{"name":"extra: reader deletes the author article","method":"DELETE","path":"/api/articles/{{a5}}","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: author deletes article 5","method":"DELETE","path":"/api/articles/{{a5}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: delete it again","method":"DELETE","path":"/api/articles/{{a5}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: author deletes article 1 (with favorites and comments)","method":"DELETE","path":"/api/articles/{{a1}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: tags after deletes","method":"GET","path":"/api/tags","headers":{}}
+{"name":"extra: update user bio and image","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":{\"bio\":\"I read things ✨\",\"image\":\"https://example.test/zoe.png\"}}"}
+{"name":"extra: update user: empty bio, null image","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":{\"bio\":\"\",\"image\":null}}"}
+{"name":"extra: update user: taken username","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":{\"username\":\"conduit_tester\"}}"}
+{"name":"extra: update user: taken email","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\"}}"}
+{"name":"extra: update user: invalid email","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":{\"email\":\"nope\"}}"}
+{"name":"extra: update user: null username and email","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":{\"username\":null,\"email\":null}}"}
+{"name":"extra: update user: short password","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":{\"password\":\"short\"}}"}
+{"name":"extra: update user: user is null","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":null}"}
+{"name":"extra: update user: empty object","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":{}}"}
+{"name":"extra: update user: own username again","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":{\"username\":\"zoë_reader\"}}"}
+{"name":"extra: update user: rename","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":{\"username\":\"zoe_renamed\"}}"}
+{"name":"extra: profile after rename","method":"GET","path":"/api/profiles/zoe_renamed","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: current user after rename","method":"GET","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: update password then log in with it","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{reader}}"},"body":"{\"user\":{\"password\":\"Synthetic-pass-3\"}}"}
+{"name":"extra: login with the old password","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"zoe.reader@example.test\",\"password\":\"Synthetic-pass-2\"}}"}
+{"name":"extra: login with the new password","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"zoe.reader@example.test\",\"password\":\"Synthetic-pass-3\"}}"}
+{"name":"extra: update user, anonymous","method":"PUT","path":"/api/user","headers":{"content-type":"application/json"},"body":"{\"user\":{\"bio\":\"x\"}}"}
+{"name":"extra: Bearer scheme also works","method":"GET","path":"/api/user","headers":{"authorization":"Bearer {{token}}"}}
+{"name":"extra: lowercase token scheme","method":"GET","path":"/api/user","headers":{"authorization":"token {{token}}"}}
+{"name":"extra: scheme only","method":"GET","path":"/api/user","headers":{"authorization":"Token"}}
+{"name":"extra: scheme and a space","method":"GET","path":"/api/user","headers":{"authorization":"Token "}}
+{"name":"extra: unknown scheme","method":"GET","path":"/api/user","headers":{"authorization":"Basic {{token}}"}}
+{"name":"extra: garbage token","method":"GET","path":"/api/user","headers":{"authorization":"Token not.a.jwt"}}
+{"name":"extra: garbage token on a public route","method":"GET","path":"/api/articles?limit=1","headers":{"authorization":"Token not.a.jwt"}}
+{"name":"extra: no auth on /user","method":"GET","path":"/api/user","headers":{}}
+{"name":"extra: HEAD on a public route","method":"HEAD","path":"/api/tags","headers":{}}
+{"name":"extra: unknown route, anonymous","method":"GET","path":"/api/nope","headers":{}}
+{"name":"extra: unknown route, signed in","method":"GET","path":"/api/nope","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: the API is only under /api","method":"GET","path":"/api/../tags","headers":{}}
+{"name":"extra: CORS preflight","method":"OPTIONS","path":"/api/articles","headers":{"origin":"https://app.example.test","access-control-request-method":"POST","access-control-request-headers":"authorization,content-type"}}
+{"name":"extra: CORS preflight, any header","method":"OPTIONS","path":"/api/articles","headers":{"origin":"https://app.example.test","access-control-request-method":"DELETE","access-control-request-headers":"x-custom"}}
+{"name":"extra: CORS simple request","method":"GET","path":"/api/tags","headers":{"origin":"https://app.example.test"}}
+{"name":"extra: mapped path, wrong method","method":"GET","path":"/api/users","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: mapped path, wrong method (tags)","method":"DELETE","path":"/api/tags","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: mapped path, PATCH","method":"PATCH","path":"/api/articles/{{a2}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: feed path takes POST? no","method":"POST","path":"/api/articles/feed","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: plain OPTIONS on a mapped path","method":"OPTIONS","path":"/api/articles/{{a2}}","headers":{}}
+{"name":"extra: plain OPTIONS on an unknown path","method":"OPTIONS","path":"/api/nope","headers":{}}
+{"name":"extra: paths are case-insensitive","method":"GET","path":"/api/USER","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: paths are case-insensitive, anonymous","method":"GET","path":"/api/Tags","headers":{}}
+{"name":"extra: trailing slash","method":"GET","path":"/api/tags/","headers":{}}
+{"name":"extra: feed with a trailing slash","method":"GET","path":"/api/articles/feed/","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: article with a trailing slash","method":"GET","path":"/api/articles/{{a2}}/","headers":{}}
+{"name":"extra: reader unfollows","method":"DELETE","path":"/api/profiles/conduit_tester/follow","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: reader unfollows again","method":"DELETE","path":"/api/profiles/conduit_tester/follow","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: unfollow a missing user","method":"DELETE","path":"/api/profiles/nobody-here/follow","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: feed after unfollow","method":"GET","path":"/api/articles/feed","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: final list","method":"GET","path":"/api/articles?limit=100","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: blank slug","method":"GET","path":"/api/articles/%20","headers":{}}
+{"name":"extra: blank slug, favorite","method":"POST","path":"/api/articles/%20/favorite","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: blank slug, update","method":"PUT","path":"/api/articles/%20","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"body\":\"x\"}}"}
+{"name":"extra: blank slug, delete a comment","method":"DELETE","path":"/api/articles/%20/comments/1","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: blank slug, comments","method":"GET","path":"/api/articles/%20/comments","headers":{}}
+{"name":"extra: blank username","method":"GET","path":"/api/profiles/%20","headers":{}}
+{"name":"extra: blank username, unfollow","method":"DELETE","path":"/api/profiles/%20/follow","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: encoded slash in a slug","method":"GET","path":"/api/articles/a%2Fb","headers":{}}
+{"name":"extra: comment id in hex","method":"DELETE","path":"/api/articles/{{a2}}/comments/0x1","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: comment id out of range","method":"DELETE","path":"/api/articles/{{a2}}/comments/99999999999","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: comment id with spaces","method":"DELETE","path":"/api/articles/{{a2}}/comments/%205%20","headers":{"content-type":"application/json","authorization":"Token {{token}}"}}
+{"name":"extra: list ?limit=0x","method":"GET","path":"/api/articles?limit=0x","headers":{}}
+{"name":"extra: list ?limit=0x-1","method":"GET","path":"/api/articles?limit=0x-1","headers":{}}
+{"name":"extra: list ?limit=%23","method":"GET","path":"/api/articles?limit=%23","headers":{}}
+{"name":"extra: list ?limit=0xZZ","method":"GET","path":"/api/articles?limit=0xZZ","headers":{}}
+{"name":"extra: list ?limit=0x0x1","method":"GET","path":"/api/articles?limit=0x0x1","headers":{}}
+{"name":"extra: list ?limit=0xFFFFFFFF","method":"GET","path":"/api/articles?limit=0xFFFFFFFF","headers":{}}
+{"name":"extra: list ?limit=0x2","method":"GET","path":"/api/articles?limit=0x2","headers":{}}
+{"name":"extra: list ?limit=%2B1&offset=%201%20","method":"GET","path":"/api/articles?limit=%2B1&offset=%201%20","headers":{}}
+{"name":"extra: list ?limit=1e1","method":"GET","path":"/api/articles?limit=1e1","headers":{}}
+{"name":"extra: list ?limit","method":"GET","path":"/api/articles?limit","headers":{}}
+{"name":"extra: list ?offset=q&favorited=z&limit=abc&author=y&tag=x","method":"GET","path":"/api/articles?offset=q&favorited=z&limit=abc&author=y&tag=x","headers":{}}
+{"name":"extra: list ?limit=abc&limit=2","method":"GET","path":"/api/articles?limit=abc&limit=2","headers":{}}
+{"name":"extra: list ?limit=+3","method":"GET","path":"/api/articles?limit=+3","headers":{}}
+{"name":"extra: feed with a bad limit","method":"GET","path":"/api/articles/feed?limit=x&tag=y","headers":{"content-type":"application/json","authorization":"Token {{reader}}"}}
+{"name":"extra: login body: trailing comma","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"a@b.test\",\"password\":\"Synthetic-pass-1\",}}"}
+{"name":"extra: login body: bare word","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":x}}"}
+{"name":"extra: login body: missing colon","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\" {\"email\":\"a@b.test\"}}"}
+{"name":"extra: login body: data after the value","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{}} x"}
+{"name":"extra: login body: unquoted name","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{user:1}"}
+{"name":"extra: login body: single quotes","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{'user':1}"}
+{"name":"extra: login body: unterminated string","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"abc"}
+{"name":"extra: login body: whitespace only","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"   "}
+{"name":"extra: login body: null","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"null"}
+{"name":"extra: login body: a string","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"\"str\""}
+{"name":"extra: login body: a comment after","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{}}/*c*/"}
+{"name":"extra: login body: bad literal","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":tru}}"}
+{"name":"extra: login body: bad null","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":nul}}"}
+{"name":"extra: login body: leading zero","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":01}}"}
+{"name":"extra: login body: lone minus","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":-}}"}
+{"name":"extra: login body: dot without digits","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":1.}}"}
+{"name":"extra: login body: bad exponent","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":1e}}"}
+{"name":"extra: login body: number then letter","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":12a}}"}
+{"name":"extra: login body: bad escape","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"a\\u0041b\",\"password\":\"x\\q\"}}"}
+{"name":"extra: login body: bad unicode escape","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"\\u12G4\"}}"}
+{"name":"extra: login body: ends inside a unicode escape","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"\\u12"}
+{"name":"extra: login body: tab in a string","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"a\tb\"}}"}
+{"name":"extra: login body: trailing comma in a list","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"x\":[1,2,],\"user\":{}}"}
+{"name":"extra: login body: bad literal in an unknown field","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"x\":tru}"}
+{"name":"extra: login body: an object for a string","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":{\"a\":1}}}"}
+{"name":"extra: login body: a list for a string","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":[1]}}"}
+{"name":"extra: login body: true for a string","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":true}}"}
+{"name":"extra: login body: a number for the user","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":5}"}
+{"name":"extra: login body: a list for the user","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":[]}"}
+{"name":"extra: login body: other case for the user","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"USER\":5}"}
+{"name":"extra: login body: other case for a field","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"EMAIL\":5}}"}
+{"name":"extra: login body: an array body","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"[]"}
+{"name":"extra: login body: the last duplicate wins","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\",\"password\":\"Synthetic-pass-1\"},\"user\":null}"}
+{"name":"extra: login body: unclosed object","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{}"}
+{"name":"extra: login body: mismatched close","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{}]"}
+{"name":"extra: login body: comma first","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{,}"}
+{"name":"extra: login body: missing comma","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"x\":1 \"y\":2}"}
+{"name":"extra: login body: ends after a comma","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"a\"},"}
+{"name":"extra: login body: ends after a value","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"a\""}
+{"name":"extra: login body: two lines","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":\"a@b.test\",\n\"password\":true}}"}
+{"name":"extra: login body: bytes before the error count","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"a\":\"çağ\",\"user\":{\"email\":\"é@b\",\"password\":1}}"}
+{"name":"extra: login body: a field name with a dot","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"user\":{\"e.mail\":tru}}"}
+{"name":"extra: login body: nested unknown with an error","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json"},"body":"{\"meta\":{\"list\":[1,{\"a\":x}]}}"}
+{"name":"extra: register body: a number for a field (positional type)","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":{\"email\":5,\"username\":true}}"}
+{"name":"extra: register body: a number for the user","method":"POST","path":"/api/users","headers":{"content-type":"application/json"},"body":"{\"user\":5}"}
+{"name":"extra: article body: a number in tagList","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"t\",\"description\":\"d\",\"body\":\"b\",\"tagList\":[1]}}"}
+{"name":"extra: article body: an object in tagList","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"t\",\"description\":\"d\",\"body\":\"b\",\"tagList\":[{}]}}"}
+{"name":"extra: article body: a number for the article","method":"POST","path":"/api/articles","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":5}"}
+{"name":"extra: article update body: a number in tagList","method":"PUT","path":"/api/articles/{{a2}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"tagList\":[1]}}"}
+{"name":"extra: article update body: empty","method":"PUT","path":"/api/articles/{{a2}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":""}
+{"name":"extra: article update body: ends after a comma","method":"PUT","path":"/api/articles/{{a2}}","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"article\":{\"title\":\"x\"},"}
+{"name":"extra: comment body: a number for the body","method":"POST","path":"/api/articles/{{a2}}/comments","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"comment\":{\"body\":5}}"}
+{"name":"extra: comment body: empty","method":"POST","path":"/api/articles/{{a2}}/comments","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":""}
+{"name":"extra: comment body: a number for the comment","method":"POST","path":"/api/articles/{{a2}}/comments","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"comment\":5}"}
+{"name":"extra: user update body: empty","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":""}
+{"name":"extra: user update body: a number for bio","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"user\":{\"bio\":5}}"}
+{"name":"extra: user update body: a number for the user","method":"PUT","path":"/api/user","headers":{"content-type":"application/json","authorization":"Token {{token}}"},"body":"{\"user\":5}"}
+{"name":"extra: json with a charset","method":"POST","path":"/api/users/login","headers":{"content-type":"application/json; charset=utf-8"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\",\"password\":\"Synthetic-pass-1\"}}"}
+{"name":"extra: json as text/json","method":"POST","path":"/api/users/login","headers":{"content-type":"text/json"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\",\"password\":\"Synthetic-pass-1\"}}"}
+{"name":"extra: json as application/problem+json","method":"POST","path":"/api/users/login","headers":{"content-type":"application/problem+json"},"body":"{\"user\":{\"email\":\"conduit_tester@example.test\",\"password\":\"Synthetic-pass-1\"}}"}
+{"name":"extra: xml content type","method":"POST","path":"/api/users/login","headers":{"content-type":"application/xml"},"body":"<user/>"}
+{"name":"extra: 415 needs a signed-in user first","method":"POST","path":"/api/articles","headers":{"content-type":"text/plain"},"body":"x"}
+{"name":"extra: 415 for a signed-in user","method":"POST","path":"/api/articles","headers":{"authorization":"Token {{token}}","content-type":"text/plain"},"body":"x"}
+{"name":"extra: two spaces after the scheme","method":"GET","path":"/api/user","headers":{"authorization":"Token  {{token}}"}}
+{"name":"extra: BEARER in capitals","method":"GET","path":"/api/user","headers":{"authorization":"BEARER {{token}}"}}
+{"name":"extra: CORS preflight on an unknown path","method":"OPTIONS","path":"/api/nope","headers":{"origin":"https://app.example.test","access-control-request-method":"GET"}}
+{"name":"extra: CORS preflight, spaced header list","method":"OPTIONS","path":"/api/tags","headers":{"origin":"https://app.example.test","access-control-request-method":"GET","access-control-request-headers":"a, b,,c"}}
+{"name":"extra: CORS on a 405","method":"PATCH","path":"/api/tags","headers":{"origin":"https://app.example.test"}}
+{"name":"extra: CORS on a 401","method":"GET","path":"/api/user","headers":{"origin":"https://app.example.test"}}
+{"name":"extra: CORS on a 404","method":"GET","path":"/api/nope","headers":{"origin":"https://app.example.test"}}
+{"name":"extra: OPTIONS without an origin is no preflight","method":"OPTIONS","path":"/api/tags","headers":{"access-control-request-method":"PATCH"}}

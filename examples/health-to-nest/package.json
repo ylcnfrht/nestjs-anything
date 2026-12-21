@@ -1,0 +1,17 @@
+{
+  "name": "example-health-to-nest",
+  "private": true,
+  "type": "commonjs",
+  "description": "GET /health of examples/express ported to NestJS and run on three HTTP adapters (ADAPTER=express|fastify|node), each proven equal by `nestjs-anything gate` and timed by `bench` (see scripts/try-adapters.mjs)",
+  "scripts": { "build": "tsc -p .", "start": "node dist/main.js" },
+  "dependencies": {
+    "@nestjs/common": "^12.7.3",
+    "@nestjs/core": "^12.7.3",
+    "@nestjs/platform-express": "^12.7.3",
+    "@nestjs/platform-fastify": "^12.7.3",
+    "@nestjs/platform-node": "^12.7.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": { "@types/node": "^26.6.12", "typescript": "^6.0.3" }
+}

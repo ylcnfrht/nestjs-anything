@@ -1,0 +1,31 @@
+{
+  "name": "example-realworld-spring-to-nest",
+  "private": true,
+  "description": "gothinkster/spring-boot-realworld-example-app (commit ee17e31) (REST and GraphQL) ported to NestJS, proven equal by `nestjs-anything gate` (see scripts/try-realworld-spring.mjs and scripts/try-realworld-spring-graphql.mjs)",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.5.5",
+    "@as-integrations/express5": "^1.1.2",
+    "@nestjs/apollo": "^14.2.2",
+    "@nestjs/common": "^12.7.2",
+    "@nestjs/core": "^12.7.2",
+    "@nestjs/graphql": "^14.2.2",
+    "@nestjs/platform-express": "^12.7.2",
+    "@prisma/client": "^6.19.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "express": "^5.3.0",
+    "graphql": "^16.15.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "prisma": "^6.19.3",
+    "typescript": "^6.0.3"
+  }
+}

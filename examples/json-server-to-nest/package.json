@@ -1,0 +1,24 @@
+{
+  "name": "example-json-server-to-nest",
+  "private": true,
+  "description": "typicode/json-server (commit 89a34a4) ported to NestJS, proven equal by `nestjs-anything gate` (see scripts/try-json-server.mjs)",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js db.json"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.7.2",
+    "@nestjs/core": "^12.7.2",
+    "@nestjs/platform-express": "^12.7.2",
+    "dot-prop": "10.1.0",
+    "inflection": "3.0.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "sort-on": "7.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

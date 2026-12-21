@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/ylcnfrht/nestjs-anything/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.
+  - name: Questions and ideas
+    url: https://github.com/ylcnfrht/nestjs-anything/discussions
+    about: Ask how to use nestjs-anything or propose a feature.

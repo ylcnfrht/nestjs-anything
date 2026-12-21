@@ -1,0 +1,8 @@
+{
+  "lines": 5382,
+  "sha256": "b1ae839db3003dcf833b8048eb71e069af8feeb041110121120d11d57b280e55",
+  "target": "http://127.0.0.1:18731",
+  "legacy": "../go-path-legacy",
+  "sourceHash": "11f208ec60e056efe43625841be29453487e9d2dd5a785148bc06a8e8b18cdf1",
+  "lockedAt": "2026-12-18T10:17:43.728Z"
+}

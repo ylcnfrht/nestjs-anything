@@ -1,0 +1,7 @@
+// Landing on Cloudflare Workers static assets: `npx wrangler deploy` (manual, nothing auto-deploys).
+{
+  "name": "nestjs-anything-site",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "nestjs-anything.ferhatyalcin.dev", "custom_domain": true }]
+}

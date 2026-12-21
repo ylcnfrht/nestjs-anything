@@ -1,0 +1,1 @@
+{ "framework": "actix", "setup": ["CARGO_TARGET_DIR=../.rust-target cargo build -q"], "start": "../.rust-target/debug/actix-demo", "timeout": 30, "requests": [["GET","/health"],["GET","/users/3"],["POST","/users"],["GET","/nope",null,"unrouted"]] }

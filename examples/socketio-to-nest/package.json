@@ -1,0 +1,17 @@
+{
+  "name": "example-socketio-to-nest",
+  "private": true,
+  "description": "examples/express-socketio (Express + socket.io) ported to NestJS, proven equal by `nestjs-anything gate` (see scripts/try-socketio.mjs)",
+  "scripts": { "build": "tsc", "start": "node dist/main.js" },
+  "dependencies": {
+    "@nestjs/common": "^12.7.2",
+    "@nestjs/core": "^12.7.2",
+    "@nestjs/platform-express": "^12.7.2",
+    "@nestjs/platform-socket.io": "^12.7.2",
+    "@nestjs/websockets": "^12.7.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": { "@types/node": "^26.6.12", "typescript": "^7.1.2" }
+}

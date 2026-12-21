@@ -1,0 +1,1 @@
+{ "framework": "nethttp", "setup": ["go mod tidy", "go build -o demo-bin ."], "start": "./demo-bin", "timeout": 30, "requests": [["GET","/users/42"],["GET","/files/a/b.txt"],["POST","/users/42",null,"unrouted"],["GET","/nope",null,"unrouted"]] }

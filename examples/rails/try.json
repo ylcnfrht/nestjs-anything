@@ -1,0 +1,2 @@
+{ "framework": "rails", "setup": ["bundle config set --local path vendor/bundle", "bundle install --quiet"], "start": "bundle exec rackup -o 127.0.0.1 -p ${PORT}", "timeout": 60,
+  "requests": [["GET","/health"],["GET","/api/users"],["GET","/api/users/1"],["GET","/api/users/9"],["POST","/api/users/1/activate"],["GET","/api/users/2/posts"],["GET","/nope",null,"unrouted"]] }

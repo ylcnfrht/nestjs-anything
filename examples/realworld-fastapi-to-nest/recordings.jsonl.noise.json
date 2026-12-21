@@ -1,0 +1,569 @@
+{
+  "11": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "12": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "13": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "14": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "17": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "18": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "19": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "20": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "21": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "22": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "23": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "24": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "25": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "26": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "27": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "28": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "29": [
+    "$.comment.createdAt",
+    "$.comment.updatedAt"
+  ],
+  "30": [
+    "$.comments[0].createdAt",
+    "$.comments[0].updatedAt"
+  ],
+  "31": [
+    "$.comments[0].createdAt",
+    "$.comments[0].updatedAt"
+  ],
+  "42": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "43": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "44": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "45": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "60": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "61": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "63": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "74": [
+    "$.comment.createdAt",
+    "$.comment.updatedAt"
+  ],
+  "75": [
+    "$.comment.createdAt",
+    "$.comment.updatedAt"
+  ],
+  "83": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "182": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "183": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "184": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "185": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "187": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "195": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "197": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "198": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt",
+    "$.articles[7].createdAt",
+    "$.articles[7].updatedAt",
+    "$.articles[8].createdAt",
+    "$.articles[8].updatedAt"
+  ],
+  "199": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt",
+    "$.articles[7].createdAt",
+    "$.articles[7].updatedAt",
+    "$.articles[8].createdAt",
+    "$.articles[8].updatedAt"
+  ],
+  "200": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt"
+  ],
+  "201": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "202": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt"
+  ],
+  "203": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "205": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt",
+    "$.articles[7].createdAt",
+    "$.articles[7].updatedAt",
+    "$.articles[8].createdAt",
+    "$.articles[8].updatedAt"
+  ],
+  "210": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt"
+  ],
+  "211": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt",
+    "$.articles[7].createdAt",
+    "$.articles[7].updatedAt",
+    "$.articles[8].createdAt",
+    "$.articles[8].updatedAt"
+  ],
+  "213": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt"
+  ],
+  "216": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt"
+  ],
+  "217": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "219": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "220": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "221": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "222": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "223": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "230": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "232": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "233": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "234": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "235": [
+    "$.article.createdAt",
+    "$.article.updatedAt"
+  ],
+  "238": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt"
+  ],
+  "243": [
+    "$.comment.createdAt",
+    "$.comment.updatedAt"
+  ],
+  "244": [
+    "$.comment.createdAt",
+    "$.comment.updatedAt"
+  ],
+  "245": [
+    "$.comment.createdAt",
+    "$.comment.updatedAt"
+  ],
+  "246": [
+    "$.comment.createdAt",
+    "$.comment.updatedAt"
+  ],
+  "252": [
+    "$.comments[0].createdAt",
+    "$.comments[0].updatedAt",
+    "$.comments[1].createdAt",
+    "$.comments[1].updatedAt",
+    "$.comments[2].createdAt",
+    "$.comments[2].updatedAt",
+    "$.comments[3].createdAt",
+    "$.comments[3].updatedAt"
+  ],
+  "263": [
+    "$.comments[0].createdAt",
+    "$.comments[0].updatedAt",
+    "$.comments[1].createdAt",
+    "$.comments[1].updatedAt",
+    "$.comments[2].createdAt",
+    "$.comments[2].updatedAt"
+  ],
+  "267": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt",
+    "$.articles[7].createdAt",
+    "$.articles[7].updatedAt"
+  ],
+  "383": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt",
+    "$.articles[7].createdAt",
+    "$.articles[7].updatedAt"
+  ],
+  "432": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt",
+    "$.articles[7].createdAt",
+    "$.articles[7].updatedAt"
+  ],
+  "485": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt",
+    "$.articles[7].createdAt",
+    "$.articles[7].updatedAt"
+  ],
+  "523": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt",
+    "$.articles[7].createdAt",
+    "$.articles[7].updatedAt"
+  ],
+  "524": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt",
+    "$.articles[7].createdAt",
+    "$.articles[7].updatedAt"
+  ],
+  "526": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt"
+  ],
+  "527": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "542": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt"
+  ],
+  "543": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt"
+  ],
+  "546": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt"
+  ],
+  "548": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt",
+    "$.articles[1].createdAt",
+    "$.articles[1].updatedAt",
+    "$.articles[2].createdAt",
+    "$.articles[2].updatedAt",
+    "$.articles[3].createdAt",
+    "$.articles[3].updatedAt",
+    "$.articles[4].createdAt",
+    "$.articles[4].updatedAt",
+    "$.articles[5].createdAt",
+    "$.articles[5].updatedAt",
+    "$.articles[6].createdAt",
+    "$.articles[6].updatedAt"
+  ],
+  "549": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "551": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "565": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "570": [
+    "$.articles[0].createdAt",
+    "$.articles[0].updatedAt"
+  ],
+  "fresh": [
+    "every case replayed to a fresh legacy app"
+  ]
+}

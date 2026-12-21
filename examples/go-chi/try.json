@@ -1,0 +1,1 @@
+{ "framework": "chi", "setup": ["go mod tidy", "go build -o demo-bin ."], "start": "./demo-bin", "timeout": 30, "requests": [["GET","/health"],["GET","/api/users"],["GET","/api/users/7"],["GET","/nope",null,"unrouted"]] }

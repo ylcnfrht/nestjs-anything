@@ -1,0 +1,26 @@
+{
+  "name": "example-realworld-dotnet-to-nest",
+  "private": true,
+  "description": "realworld-apps/aspnetcore-realworld-example-app (commit 0b35992) ported to NestJS, proven equal by `nestjs-anything gate` (see scripts/try-realworld-dotnet.mjs)",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.7.2",
+    "@nestjs/core": "^12.7.2",
+    "@nestjs/platform-express": "^12.7.2",
+    "@prisma/client": "^6.19.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "express": "^5.3.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "prisma": "^6.19.3",
+    "typescript": "^7.1.2"
+  }
+}

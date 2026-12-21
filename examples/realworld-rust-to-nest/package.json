@@ -1,0 +1,30 @@
+{
+  "name": "example-realworld-rust-to-nest",
+  "private": true,
+  "description": "TatriX/realworld-rust-rocket (commit 3e33934) ported to NestJS + TypeORM, proven equal by `nestjs-anything gate` (see scripts/try-realworld-rust.mjs)",
+  "scripts": {
+    "build": "tsc -p . && mkdir -p dist/compat/deunicode && cp src/compat/deunicode/mapping.txt src/compat/deunicode/pointers.bin dist/compat/deunicode/",
+    "start": "node dist/main.js",
+    "start:dev": "npm run build && node dist/main.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.7.3",
+    "@nestjs/core": "^12.7.3",
+    "@nestjs/jwt": "^12.0.5",
+    "@nestjs/platform-express": "^12.7.3",
+    "@nestjs/typeorm": "^12.0.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typeorm": "^1.1.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2"
+  }
+}

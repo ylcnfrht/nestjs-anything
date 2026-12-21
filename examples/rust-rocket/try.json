@@ -1,0 +1,1 @@
+{ "framework": "rocket", "setup": ["CARGO_TARGET_DIR=../.rust-target cargo build -q"], "start": "../.rust-target/debug/rocket-demo", "env": { "ROCKET_PORT": "${PORT}", "ROCKET_ADDRESS": "127.0.0.1", "ROCKET_LOG_LEVEL": "off" }, "timeout": 30, "requests": [["GET","/api/users/9"],["GET","/api/users/search?q=ada"],["GET","/files/docs/a.txt"],["GET","/nope",null,"unrouted"]] }

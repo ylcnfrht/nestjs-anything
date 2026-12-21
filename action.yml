@@ -1,0 +1,67 @@
+name: nestjs-anything gate
+description: Replay recorded legacy traffic against a running NestJS app and fail the job when any case differs.
+author: Ferhat Yalçın
+branding:
+  icon: check-circle
+  color: red
+
+inputs:
+  recording:
+    description: Recording file (JSONL) made with `nestjs-anything record`. Commit its .lock.json next to it.
+    required: true
+  target:
+    description: Base URL of the running NestJS app, e.g. http://localhost:3000
+    required: true
+  route:
+    description: Check one route only, e.g. "GET /users/:id". Empty checks every recorded case.
+    required: false
+    default: ''
+  nest:
+    description: NestJS project directory; enables the source and cheat checks.
+    required: false
+    default: ''
+  ignore:
+    description: Comma-separated JSON fields to ignore, e.g. "createdAt,meta.requestId".
+    required: false
+    default: ''
+  allow-stale:
+    description: Set to "true" to warn instead of fail when the legacy source changed since recording.
+    required: false
+    default: 'false'
+  junit:
+    description: JUnit XML report path. Empty disables it.
+    required: false
+    default: nestjs-anything-junit.xml
+  html:
+    description: HTML report path. Empty disables it.
+    required: false
+    default: nestjs-anything-report.html
+
+runs:
+  using: composite
+  steps:
+    - name: Gate
+      shell: bash
+      # Inputs go through env, never inline into the script, to avoid script injection.
+      env:
+        NA_RECORDING: ${{ inputs.recording }}
+        NA_TARGET: ${{ inputs.target }}
+        NA_ROUTE: ${{ inputs.route }}
+        NA_NEST: ${{ inputs.nest }}
+        NA_IGNORE: ${{ inputs.ignore }}
+        NA_ALLOW_STALE: ${{ inputs.allow-stale }}
+        NA_JUNIT: ${{ inputs.junit }}
+        NA_HTML: ${{ inputs.html }}
+      run: |
+        set -euo pipefail
+        node -e 'process.exit(+process.versions.node.split(".")[0] >= 20 ? 0 : 1)' \
+          || { echo "::error::nestjs-anything needs Node 20+ (add actions/setup-node before this step)"; exit 1; }
+        args=(gate --recording "$NA_RECORDING" --target "$NA_TARGET")
+        if [ -n "$NA_ROUTE" ]; then args+=(--route "$NA_ROUTE"); fi
+        if [ -n "$NA_NEST" ]; then args+=(--nest "$NA_NEST"); fi
+        if [ -n "$NA_IGNORE" ]; then args+=(--ignore "$NA_IGNORE"); fi
+        if [ "$NA_ALLOW_STALE" = "true" ]; then args+=(--allow-stale); fi
+        if [ -n "$NA_JUNIT" ]; then args+=(--junit "$NA_JUNIT"); fi
+        if [ -n "$NA_HTML" ]; then args+=(--html "$NA_HTML"); fi
+        # Exits 1 on any mismatch, failed check, or when no recorded case was selected.
+        node "$GITHUB_ACTION_PATH/src/cli.mjs" "${args[@]}"

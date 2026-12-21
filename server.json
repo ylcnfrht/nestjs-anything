@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ylcnfrht/nestjs-anything",
+  "description": "Port a backend in any language to NestJS route by route, checked against recorded HTTP traffic.",
+  "repository": { "url": "https://github.com/ylcnfrht/nestjs-anything", "source": "github" },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "nestjs-anything",
+      "version": "0.1.1",
+      "transport": { "type": "stdio" },
+      "packageArguments": [{ "type": "positional", "value": "mcp" }]
+    }
+  ]
+}

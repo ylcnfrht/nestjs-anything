@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ArticleFavorites {
+  ArticleId Int
+  PersonId  Int
+  Persons   Persons  @relation(fields: [PersonId], references: [PersonId], onDelete: Cascade, onUpdate: NoAction)
+  Articles  Articles @relation(fields: [ArticleId], references: [ArticleId], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([ArticleId, PersonId])
+  @@index([PersonId], map: "IX_ArticleFavorites_PersonId")
+}
+
+model ArticleTags {
+  ArticleId Int
+  TagId     String
+  Tags      Tags     @relation(fields: [TagId], references: [TagId], onDelete: Cascade, onUpdate: NoAction)
+  Articles  Articles @relation(fields: [ArticleId], references: [ArticleId], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([ArticleId, TagId])
+  @@index([TagId], map: "IX_ArticleTags_TagId")
+}
+
+model Articles {
+  ArticleId        Int                @id @default(autoincrement())
+  Slug             String?            @unique(map: "IX_Articles_Slug")
+  Title            String?
+  Description      String?
+  Body             String?
+  AuthorPersonId   Int?
+  CreatedAt        String
+  UpdatedAt        String
+  ArticleFavorites ArticleFavorites[]
+  ArticleTags      ArticleTags[]
+  Persons          Persons?           @relation(fields: [AuthorPersonId], references: [PersonId], onDelete: NoAction, onUpdate: NoAction)
+  Comments         Comments[]
+
+  @@index([AuthorPersonId], map: "IX_Articles_AuthorPersonId")
+}
+
+model Comments {
+  CommentId Int      @id @default(autoincrement())
+  Body      String?
+  AuthorId  Int
+  ArticleId Int
+  CreatedAt String
+  UpdatedAt String
+  Persons   Persons  @relation(fields: [AuthorId], references: [PersonId], onDelete: Cascade, onUpdate: NoAction)
+  Articles  Articles @relation(fields: [ArticleId], references: [ArticleId], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([AuthorId], map: "IX_Comments_AuthorId")
+  @@index([ArticleId], map: "IX_Comments_ArticleId")
+}
+
+model FollowedPeople {
+  ObserverId                                 Int
+  TargetId                                   Int
+  Persons_FollowedPeople_TargetIdToPersons   Persons @relation("FollowedPeople_TargetIdToPersons", fields: [TargetId], references: [PersonId], onUpdate: NoAction)
+  Persons_FollowedPeople_ObserverIdToPersons Persons @relation("FollowedPeople_ObserverIdToPersons", fields: [ObserverId], references: [PersonId], onUpdate: NoAction)
+
+  @@id([ObserverId, TargetId])
+  @@index([TargetId], map: "IX_FollowedPeople_TargetId")
+}
+
+model Persons {
+  PersonId                                          Int                @id @default(autoincrement())
+  Username                                          String?            @unique(map: "IX_Persons_Username")
+  Email                                             String?            @unique(map: "IX_Persons_Email")
+  Bio                                               String?
+  Image                                             String?
+  Hash                                              Bytes
+  Salt                                              Bytes
+  ArticleFavorites                                  ArticleFavorites[]
+  Articles                                          Articles[]
+  Comments                                          Comments[]
+  FollowedPeople_FollowedPeople_TargetIdToPersons   FollowedPeople[]   @relation("FollowedPeople_TargetIdToPersons")
+  FollowedPeople_FollowedPeople_ObserverIdToPersons FollowedPeople[]   @relation("FollowedPeople_ObserverIdToPersons")
+}
+
+model Tags {
+  TagId       String        @id
+  ArticleTags ArticleTags[]
+}
+
+model EFMigrationsHistory {
+  MigrationId    String @id
+  ProductVersion String
+
+  @@map("__EFMigrationsHistory")
+}
+
+model EFMigrationsLock {
+  Id        Int    @id @default(autoincrement())
+  Timestamp String
+
+  @@map("__EFMigrationsLock")
+}

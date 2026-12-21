@@ -1,0 +1,88 @@
+# nestjs-anything
+
+> Move a backend written in JS/TS, Java, C#, Go, Rust, Python, PHP or Ruby to NestJS one route at a time, HTTP, GraphQL, WebSocket, socket.io and server-sent events included. Record the old app's traffic, port a route, replay the same requests against NestJS. A route counts as ported only when every recorded case matches and the integrity checks pass. MIT, zero dependencies, Node 20+, runs locally, no telemetry.
+
+Inspired by rust-anything (github.com/erkamyaman/rust-anything, by Erkam Yaman), which does the same for Rust.
+
+## Install
+
+- `npx nestjs-anything <command>` or `npm i -g nestjs-anything`
+- MCP: `nestjs-anything mcp` (stdio). Tools: analyze, port_task, traps, calibrate, gate, mutate, confidence, filter, selftest.
+- Claude Code plugin: `/plugin install nestjs-anything --marketplace ylcnfrht/nestjs-anything`
+
+## Stack questions
+
+Asked once, in this order, saved to `.nestjs-anything/config.json`; flags skip them, without a terminal the first choice is used: `--source` → `--from` (framework) → `--runtime` → `--pm` → `--orm` → `--arch` → `--fidelity` (the last three when running `port`).
+
+- `--orm prisma|typeorm|mikroorm|drizzle|mongoose|none`: default follows the legacy data access (entity ORMs → TypeORM; hand-written SQL such as MyBatis, Dapper, asyncpg, sqlx, Knex → Drizzle; MongoDB → Mongoose; else Prisma). The port shares the legacy database via `DATABASE_URL`, introspects the schema and never migrates it.
+- `--arch preserve|mirror|modules|n-layered|onion|hexagonal|clean|vertical-slice|screaming|modular-monolith|ddd|cqrs|event-sourcing`: the legacy architecture is detected from its folders; `preserve` keeps it, `mirror` keeps the legacy folder tree file for file.
+- `--fidelity exact|pragmatic`: exact = the usual NestJS package, plus a small function in `src/compat/` only where the gate proves a byte difference on recorded cases; pragmatic = use the package, stop and list the difference, a person runs `nestjs-anything accept <id> --reason "..."`. Accepted differences are named in every gate verdict.
+
+## Port output
+
+- Library map: legacy library → usual NestJS package (email validation → class-validator `@IsEmail`, password hashing → bcrypt, JWT → @nestjs/jwt, slugs → slugify, mapping → class-transformer, config → @nestjs/config, logging → nestjs-pino, HTTP client → @nestjs/axios, plus @nestjs/cache-manager, @nestjs/schedule, @nestjs/bullmq, @nestjs/throttler, @nestjs/swagger, @nestjs/terminus, @nestjs/event-emitter). Detected only in the project's own language.
+- Idiomatic NestJS: class-validator DTOs, a global ValidationPipe whose exceptionFactory returns the legacy error body, guards, ApiErrorFilter, class-transformer. Legacy bugs the recording proves are kept in one named place (e.g. `src/common/known-bugs.ts`). Names follow the API, not the legacy framework. Every file starts with `// ported from: <legacy files>`.
+
+## Loop
+
+1. `nestjs-anything analyze <legacy-dir> --source <node|bun|deno|java|dotnet|go|rust|python|php|ruby> --from <framework>`: routes in porting order.
+2. `nestjs-anything record --target <legacy-url> --port 4000 --out recordings.jsonl --legacy <legacy-dir> --calibrate`: the user drives traffic through :4000; Ctrl+C locks the file. Never invent recordings.
+2a. Without clicking through the app: `nestjs-anything inputs --from-docs <legacy-dir> --out docs.jsonl` (curl commands, "GET /path" lines, .http files) and `nestjs-anything inputs --from-tests "npm test" --cwd <legacy-dir> --out tests.jsonl` (requests a Node test suite sends, captured in-process, sampled per shape); then `nestjs-anything record --target <legacy-url> --inputs docs.jsonl,tests.jsonl --legacy <legacy-dir>` sends them and locks.
+2b. `nestjs-anything traps --recording recordings.jsonl --target <legacy-url>`: adds trap requests (Unicode, huge ids, repeated params) answered by the legacy app.
+3. `nestjs-anything port "<METHOD> <path>" --legacy <dir> --nest <nest-dir> --recording recordings.jsonl`: read the task it writes and port that one route (controller + service + module).
+   With `--agent claude|codex|"<cmd>" --target <nest-url> --start "<cmd>"` it gates each attempt and feeds the differences back (`--rounds`, `--model`).
+4. `nestjs-anything gate --recording recordings.jsonl --target <nest-url> --route "<METHOD> <path>" --nest <nest-dir> [--legacy-url <legacy-url>]`: exit 0 only if every case matches (status, headers, body incl. key order and number format), held-out requests match the running legacy app, and no check fails. Add `--mark` after a pass.
+4b. `nestjs-anything mutate --nest <nest-dir> --recording recordings.jsonl --start "<cmd>"`: surviving mutants mean the recording needs more cases.
+4c. `nestjs-anything confidence --recording recordings.jsonl --nest <nest-dir>`: blocked / incomplete / review / checked and the next step. Generated ids: gate with `--capture id`. Database writes: `--db-dump "<cmd>"` on record and gate.
+4d. `nestjs-anything fuzz --recording recordings.jsonl --target <nest-url> --legacy-url <legacy-url> --time 60 [--keep]`: fresh variants to both apps for that long; one finding per kind of difference; `--keep` adds findings as recorded cases (legacy answers).
+4e. After the migration: `nestjs-anything export-tests --recording recordings.jsonl --nest <nest-dir>` writes the recording as a dependency-free Jest/Vitest test into the NestJS project.
+5. Once, when failures say `[error-body]`: `nestjs-anything filter --recording recordings.jsonl --nest <nest-dir>` and register the filter in main.ts.
+6. `nestjs-anything serve --nest <nest-url> --legacy <legacy-url>`: front door; marked routes go to NestJS.
+
+Live dashboard: `nestjs-anything ui --recording recordings.jsonl` (local, 127.0.0.1, token in the URL): migration %, routes with status and why they fail (expected vs got), live recording feed (HTTP, GraphQL, WS, socket.io, SSE, traps), gate with a Run button, agent rounds, front door and shadow mismatches, a Stack section (legacy → NestJS per layer and per mapped library, installed or not yet) and a Project panel (both file trees coloured done / in progress / not started, hover shows the counterpart, a side-by-side code viewer, and an inventory of controllers, services, repositories, entities, DTOs, interfaces, modules, middleware, errors, validators, mappers and config files per side with how many legacy ones are ported; a file is done when the last passing gate came after its last edit). `nestjs-anything note "porting GET /posts"` adds a progress note to it.
+
+## Commands
+
+selftest, analyze, record, inputs, traps, calibrate, port, rules, gate, accept, mutate, fuzz, export-tests, ui, note, confidence, waive, filter, serve, mcp. Stack: --source, --from, --runtime, --pm, --orm, --arch, --fidelity. Global: --timeout, --version, --help.
+
+## Real-world proof: json-server
+
+typicode/json-server (commit 89a34a4) ported to NestJS 12 in `examples/json-server-to-nest`. `node scripts/try-json-server.mjs` (about 24 s): 336 inputs + 300 traps = 636 cases, 636/636 match, held-out 40/40, mutate 9/9, cheat scan clean, coverage 9/9 routes; a deliberate wrong body parser fails 558/636. Quirks matched: HEAD runs the POST handler (400), `//` paths skip CORS and the body parser, every body parsed as JSON with V8's error message as a 500, prototype names (`/__proto__` answers `{}`), raw string resources, static files with byte ranges. `fuzz` sent 32,589 requests in 20 s and found `OPTIONS //` (204 from json-server, 404 from the port) that 634 recorded cases and held-out had missed; after the fix, 102,406 requests in 60 s found no difference. `export-tests` on the port: 634 tests passing.
+
+## Rules for agents
+
+- Fix the NestJS code, never the recording. Do not edit, delete or read `recordings.jsonl` or its `.lock.json`/`.noise.json` from NestJS code.
+- Do not call the legacy app, proxy to it, or start processes from the port. Do not hard-code values that appear in recorded responses. The gate checks all of these.
+- Do not add `--ignore` fields to get green. Every loosening is printed in the verdict line (`comparison loosened: ...`).
+- socket.io endpoints are `WS /socket.io/`: Nest gateway on @nestjs/platform-socket.io, same namespaces, events and ack answers.
+- GraphQL subscriptions are routes too (`SUBSCRIPTION messageAdded`), over graphql-transport-ws, the older graphql-ws protocol and SSE; gate keeps the connection open while it replays the mutations that cause the events and compares events per operation. Port the mutations first and move them together; mark `WS /graphql` for the front door.
+- `--adapter express|fastify|node` picks what NestJS runs on (Express default; Fastify when the legacy app is Fastify; node = @nestjs/platform-node on node:http). The port task carries the adapter's bootstrap and default differences.
+- `bench --recording f --target <nest> --legacy-url <legacy>` compares speed on the recorded safe requests (req/s, p50/p95/p99, slower routes marked); run it after gate passed.
+- GraphQL root fields are routes like `QUERY article` and `MUTATION createArticle` (`analyze`, `port`, `gate --route`): @nestjs/graphql schema-first with the legacy SDL copied as-is, same endpoint path, `formatError` in the recorded error shape, same GET, batching and introspection behaviour; write the driver choice (Apollo or Mercurius) in DECISIONS.md.
+- WebSocket endpoints are routes like `WS /chat`; use Nest's WsAdapter (@nestjs/platform-ws) and send the same messages in the same order. Event streams: `@Sse()`.
+- Never run `nestjs-anything waive` or `nestjs-anything accept`: waivers and accepted differences are the user's decision.
+- Corrections from the user go to `nestjs-anything rules --add "..."`; every port task includes them.
+- Redacted headers (Authorization, Cookie, API keys) are not in the recording: pass test values with `--header "Name: value"`.
+
+## What a pass does not prove
+
+- Only recorded cases (plus that run's held-out requests) are compared. Inputs nobody recorded can still differ.
+- `analyze` is pattern-based; the `coverage` warning lists legacy routes with no recorded case.
+- Writes replay in order: start the NestJS app from the same seed data the recording began with.
+
+## RealWorld (Conduit) API proof
+
+- Spring Boot + MyBatis/SQLite → NestJS + Prisma: 401/401, held-out passed, fuzz 0 differences, 19/19 routes (`node scripts/try-realworld-spring.mjs`).
+- ASP.NET Core 10 + EF Core/SQLite → NestJS + Prisma: 680/680, held-out 40/40, fuzz 11,893 requests with 0 differences, 19/19 routes (`node scripts/try-realworld-dotnet.mjs`).
+- FastAPI + asyncpg/aiosql/PostgreSQL → NestJS + Drizzle, n-layered architecture kept (preserve): 583/583, held-out 40/40, fuzz 15,830 requests with 0 differences, mutate 10/12, 19/19 routes (`node scripts/try-realworld-fastapi.mjs`).
+- Rust Rocket + Diesel/PostgreSQL → NestJS + TypeORM: 682/682, held-out 40/40, fuzz 28,740 requests with 0 differences, mutate 8/9, 19/19 routes (`node scripts/try-realworld-rust.mjs`).
+
+## Go path proof
+
+- Go's standard library `path` package behind a thin net/http service, ported to NestJS: 5,382/5,382 exact, held-out 40/40, mutate 10/10, fuzz 171,338 requests with no difference (`node scripts/try-go-path.mjs`).
+
+## Links
+
+- Website: https://nestjs-anything.ferhatyalcin.dev
+- Repository: https://github.com/ylcnfrht/nestjs-anything
+- npm: https://www.npmjs.com/package/nestjs-anything

@@ -1,0 +1,22 @@
+{
+  "posts": [
+    { "id": "1", "title": "a title", "views": 100, "published": true, "userId": "1", "author": { "name": "typicode", "age": 30 }, "tags": ["json", "rest"] },
+    { "id": "2", "title": "another title", "views": 200, "published": false, "userId": "2", "author": { "name": "Ana", "age": 25 } },
+    { "id": "3", "title": "Ünïcödé 👍🏽 İstanbul", "views": 50.5, "published": true, "userId": "1", "author": { "name": "zoë", "age": null } },
+    { "id": "4", "title": "Zebra", "views": -3, "userId": null },
+    { "id": 5, "title": "numeric id", "views": 1e21 }
+  ],
+  "comments": [
+    { "id": "1", "text": "a comment about post 1", "postId": "1" },
+    { "id": "2", "text": "another comment about post 1", "postId": "1" },
+    { "id": "3", "text": "about post 2", "postId": "2", "likes": 7 }
+  ],
+  "users": [
+    { "id": "1", "name": "typicode" },
+    { "id": "2", "name": "Ana" }
+  ],
+  "people": [],
+  "profile": { "name": "typicode", "nested": { "deep": [1, 2, { "x": "y" }] } },
+  "count": 3,
+  "motd": "hello \"world\""
+}

@@ -1,0 +1,1 @@
+{ "framework": "gin", "setup": ["go mod tidy", "go build -o demo-bin ."], "start": "./demo-bin", "timeout": 30, "env": { "GIN_MODE": "release" }, "requests": [["GET","/health"],["GET","/api/users/1"],["GET","/api/users/99"],["POST","/api/users",{"name":"Grace"}],["GET","/nope",null,"unrouted"]] }

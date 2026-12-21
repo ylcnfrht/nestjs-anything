@@ -1,0 +1,1 @@
+{ "name": "example-express-app", "private": true, "main": "app.js", "dependencies": { "express": "^4.21.0" } }

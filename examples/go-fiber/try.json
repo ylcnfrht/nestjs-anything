@@ -1,0 +1,1 @@
+{ "framework": "fiber", "setup": ["go mod tidy", "go build -o demo-bin ."], "start": "./demo-bin", "timeout": 30, "requests": [["GET","/api/users/5"],["POST","/api/users"],["GET","/nope",null,"unrouted"]] }

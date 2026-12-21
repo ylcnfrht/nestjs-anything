@@ -1,0 +1,2 @@
+{ "framework": "elysia", "setup": ["bun install --silent"], "start": "bun app.ts",
+  "requests": [["GET","/api/users"],["GET","/api/users/1"],["GET","/api/users/99"],["POST","/api/users",{"name":"Grace"}],["GET","/nope",null,"unrouted"]] }

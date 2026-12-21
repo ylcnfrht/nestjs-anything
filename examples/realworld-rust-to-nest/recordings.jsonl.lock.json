@@ -1,0 +1,8 @@
+{
+  "lines": 682,
+  "sha256": "717e601655e816424761bbbda25fd24b41768e0058126d7e037b4cb7339dd740",
+  "target": "http://127.0.0.1:8811",
+  "legacy": "../realworld-rust-legacy",
+  "sourceHash": "d2e9f839f665d495bfd66166619c7ce7e4e86d7e03e98786cb45830dfc286f54",
+  "lockedAt": "2026-12-18T14:46:10.123Z"
+}

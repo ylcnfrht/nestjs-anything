@@ -1,0 +1,1 @@
+{ "framework": "axum", "setup": ["CARGO_TARGET_DIR=../.rust-target cargo build -q"], "start": "../.rust-target/debug/axum-demo", "timeout": 30, "requests": [["GET","/health"],["GET","/api/users"],["GET","/api/users/1"],["GET","/api/users/2"],["POST","/api/users"],["GET","/nope",null,"unrouted"]] }

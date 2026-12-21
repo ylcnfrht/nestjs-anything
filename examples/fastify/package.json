@@ -1,0 +1,1 @@
+{ "name": "example-fastify-app", "private": true, "main": "app.js", "dependencies": { "fastify": "^5.0.0" } }

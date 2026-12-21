@@ -1,0 +1,60 @@
+{
+  "name": "nestjs-anything",
+  "version": "0.1.1",
+  "description": "Migrate a backend written in JS/TS, Java, C#, Go, Rust, Python, PHP or Ruby to NestJS route by route, verified against recorded traffic.",
+  "keywords": [
+    "nestjs",
+    "migration",
+    "record-replay",
+    "strangler-fig",
+    "express",
+    "fastify",
+    "spring-boot",
+    "aspnet-core",
+    "golang",
+    "rust",
+    "fastapi",
+    "django",
+    "laravel",
+    "rails",
+    "api-testing",
+    "mcp",
+    "claude-code",
+    "github-action"
+  ],
+  "homepage": "https://nestjs-anything.ferhatyalcin.dev",
+  "bugs": {
+    "url": "https://github.com/ylcnfrht/nestjs-anything/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ylcnfrht/nestjs-anything.git"
+  },
+  "license": "MIT",
+  "funding": {
+    "type": "buymeacoffee",
+    "url": "https://buymeacoffee.com/ylcnfrht"
+  },
+  "author": {
+    "name": "Ferhat Yalçın",
+    "url": "https://ferhatyalcin.dev"
+  },
+  "type": "module",
+  "bin": {
+    "nestjs-anything": "src/cli.mjs"
+  },
+  "files": [
+    "src",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "mcpName": "io.github.ylcnfrht/nestjs-anything"
+}

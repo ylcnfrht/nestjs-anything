@@ -1,0 +1,2 @@
+{ "framework": "native", "start": "deno run -A main.ts",
+  "requests": [["GET","/health"],["GET","/api/users"],["POST","/health"],["GET","/nope",null,"unrouted"]] }

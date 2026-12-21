@@ -1,0 +1,44 @@
+name: Bug report
+description: Something nestjs-anything does wrong (a missed route, a wrong diff, a crash).
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `npm ls -g nestjs-anything`, or the commit you run from.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Node version and OS
+      placeholder: Node 22.11, macOS 15
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Stack
+      description: The --source / --from / --runtime / --pm values in use.
+      placeholder: --source go --from gin --runtime node --pm npm
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: nestjs-anything gate --recording recordings.jsonl --target http://localhost:3000
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Paste the output. Remove tokens, cookies and personal data; never paste a real recording.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest route snippet or synthetic recorded case that shows the problem.

@@ -1,0 +1,41 @@
+name: Framework request
+description: Ask for a source language or framework that `analyze` does not read yet.
+labels: [framework]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language / runtime
+      placeholder: Kotlin, Elixir, Python, ...
+    validations:
+      required: true
+  - type: input
+    id: framework
+    attributes:
+      label: Framework and version
+      placeholder: Ktor 3, Phoenix 1.7, Litestar 2, ...
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal routing snippet
+      description: A few routes as the framework declares them, including a prefix/group and a path parameter.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected routes
+      description: What `analyze` should list for the snippet, one per line.
+      placeholder: |
+        GET /api/users
+        GET /api/users/:id
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Serialization quirks worth a translation note (null handling, dates, number limits), links to routing docs.

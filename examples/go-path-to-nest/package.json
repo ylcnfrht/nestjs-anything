@@ -1,0 +1,14 @@
+{
+  "name": "example-go-path-to-nest",
+  "private": true,
+  "description": "Go's standard library path package (served by examples/go-path-legacy) ported to NestJS, proven equal by `nestjs-anything gate` (see scripts/try-go-path.mjs)",
+  "scripts": { "build": "tsc", "start": "node dist/main.js" },
+  "dependencies": {
+    "@nestjs/common": "^12.7.2",
+    "@nestjs/core": "^12.7.2",
+    "@nestjs/platform-express": "^12.7.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": { "@types/express": "^5.0.6", "@types/node": "^26.6.12", "typescript": "^7.1.2" }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "nestjs-anything",
+  "displayName": "nestjs-anything",
+  "description": "Migrate a backend in JS/TS, Java, C#, Go, Rust, Python, PHP or Ruby to NestJS route by route, verified against recorded traffic.",
+  "author": {
+    "name": "Ferhat Yalçın",
+    "url": "https://ferhatyalcin.dev"
+  },
+  "homepage": "https://github.com/ylcnfrht/nestjs-anything#readme",
+  "repository": "https://github.com/ylcnfrht/nestjs-anything",
+  "license": "MIT",
+  "keywords": [
+    "nestjs",
+    "migration",
+    "record-replay",
+    "strangler-fig"
+  ],
+  "mcpServers": {
+    "nestjs-anything": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/src/cli.mjs",
+        "mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "2": [
+    "$.data.post.createdAt"
+  ],
+  "4": [
+    "$.data.post.createdAt"
+  ],
+  "5": [
+    "$.data.post.createdAt"
+  ],
+  "6": [
+    "$.data.post.createdAt"
+  ],
+  "7": [
+    "$.data.post.createdAt"
+  ],
+  "8": [
+    "messageAdded[0].payload.data.messageAdded.createdAt",
+    "messageAdded[1].payload.data.messageAdded.createdAt",
+    "messageAdded[2].payload.data.messageAdded.createdAt"
+  ],
+  "9": [
+    "$.data.post.createdAt"
+  ],
+  "10": [
+    "$.data.post.createdAt"
+  ],
+  "11": [
+    "$.data.post.createdAt"
+  ],
+  "12": [
+    "$.data.post.createdAt"
+  ],
+  "13": [
+    "$.data.post.createdAt"
+  ],
+  "15": [
+    "messageAdded[0].payload.data.messageAdded.createdAt",
+    "messageAdded[1].payload.data.messageAdded.createdAt",
+    "messageAdded[2].payload.data.messageAdded.createdAt"
+  ],
+  "16": [
+    "$.data.post.createdAt"
+  ],
+  "17": [
+    "$.data.post.createdAt"
+  ],
+  "18": [
+    "sse[0].data.data.messageAdded.createdAt",
+    "sse[1].data.data.messageAdded.createdAt",
+    "sse[2].data.data.messageAdded.createdAt"
+  ],
+  "fresh": [
+    "every case replayed to a fresh legacy app"
+  ]
+}

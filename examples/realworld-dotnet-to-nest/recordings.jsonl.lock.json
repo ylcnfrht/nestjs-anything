@@ -1,0 +1,8 @@
+{
+  "lines": 680,
+  "sha256": "8d0561e3da02b0eeef9cd058d47f70f93fc30ca52a5a0d15df3d41ae382ba702",
+  "target": "http://127.0.0.1:5960",
+  "legacy": "../realworld-dotnet-legacy",
+  "sourceHash": "ec5da2e8069ef8aec4865b163e5c628fe73bebec056b5ea82294702a38a2579c",
+  "lockedAt": "2026-12-18T12:51:32.251Z"
+}

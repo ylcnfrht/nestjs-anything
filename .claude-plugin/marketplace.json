@@ -1,0 +1,15 @@
+{
+  "name": "nestjs-anything",
+  "description": "Migrate any backend to NestJS route by route, verified against recorded traffic.",
+  "owner": {
+    "name": "Ferhat Yalçın",
+    "url": "https://ferhatyalcin.dev"
+  },
+  "plugins": [
+    {
+      "name": "nestjs-anything",
+      "source": "./",
+      "description": "Skill that drives the nestjs-anything CLI: analyze, record, port, gate, mark, one route at a time."
+    }
+  ]
+}

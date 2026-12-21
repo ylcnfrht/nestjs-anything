@@ -1,0 +1,2 @@
+{ "framework": "sinatra", "setup": ["bundle config set --local path vendor/bundle", "bundle install --quiet"], "start": "bundle exec ruby app.rb -o 127.0.0.1 -p ${PORT}", "timeout": 60,
+  "requests": [["GET","/health"],["GET","/users/1"],["GET","/users/2"],["GET","/nope",null,"unrouted"]] }

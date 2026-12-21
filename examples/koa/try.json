@@ -1,0 +1,2 @@
+{ "framework": "koa", "setup": ["npm install --silent --no-audit --no-fund"], "start": "node app.js",
+  "requests": [["GET","/api/users"],["GET","/api/users/1"],["GET","/api/users/99"],["GET","/nope",null,"unrouted"]] }

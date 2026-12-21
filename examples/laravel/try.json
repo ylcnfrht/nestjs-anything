@@ -1,0 +1,4 @@
+{ "framework": "laravel", "setup": ["./setup.sh"], "timeout": 120, "ready": "/api/health",
+  "start": "docker run --rm --name na-laravel -p 127.0.0.1:${PORT}:8000 -v \"$PWD/../.laravel-skeleton\":/app -w /app php:8.4-cli php artisan serve --host 0.0.0.0 --port 8000",
+  "stop": "docker rm -f na-laravel",
+  "requests": [["GET","/api/health"],["GET","/api/v1/users/1"],["GET","/api/v1/users/99"],["GET","/api/v1/posts"],["POST","/api/v1/posts",{"title":"Hi"}],["GET","/nope",null,"unrouted"]] }
