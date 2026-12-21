@@ -77,7 +77,7 @@ test('analyze lists the root fields of a DGS schema as routes, with endpoint, re
   assert.deepEqual(routes.map((r) => `${r.method} ${r.path}`).sort(), ['MUTATION addArticle', 'QUERY article', 'QUERY feed', 'QUERY tags']);
   assert.ok(routes.every((r) => r.endpoint === '/api/graphql'));
   const article = routes.find((r) => r.path === 'article');
-  assert.equal(article.file, path.join('src', 'main', 'java', 'app', 'ArticleDatafetcher.java'));
+  assert.equal(article.file, 'src/main/java/app/ArticleDatafetcher.java');
   assert.match(article.source, /findBySlug/);
   assert.match(article.sdl, /type Article/);
   const add = routes.find((r) => r.path === 'addArticle');
