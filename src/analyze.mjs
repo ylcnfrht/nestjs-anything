@@ -5,6 +5,9 @@ import { ANALYZERS, definition, rustCallees } from './langs.mjs';
 import { closeOf, join, lineAt, normalizePath } from './text.mjs';
 import { graphqlRoutes } from './graphql.mjs';
 
+// Paths in tasks and reports read the same on every system.
+const rel = (root, file) => path.relative(root, file).split(path.sep).join('/');
+
 export { closeOf };
 const ALL_EXTS = Object.values(EXTS_OF).flat();
 const SKIP = new Set([
@@ -146,12 +149,12 @@ export function analyze(root, framework = 'express') {
     const src = text[r.file];
     let source = src.slice(r.start, r.end);
     const def = definition(lang, sources, r.handler);
-    if (def && !source.includes(def.text)) source += `\n\n// handler: ${path.relative(root, def.file)}\n${def.text}`;
-    if (lang === 'rust') for (const c of rustCallees(sources, source)) if (!source.includes(c.text)) source += `\n\n// called: ${path.relative(root, c.file)}\n${c.text}`;
+    if (def && !source.includes(def.text)) source += `\n\n// handler: ${rel(root, def.file)}\n${def.text}`;
+    if (lang === 'rust') for (const c of rustCallees(sources, source)) if (!source.includes(c.text)) source += `\n\n// called: ${rel(root, c.file)}\n${c.text}`;
     routes.push({
       method: r.method,
       path: p,
-      file: path.relative(root, r.file),
+      file: rel(root, r.file),
       line: lineAt(src, r.start),
       localDeps: depsOf(lang, src),
       handlerLines: source.split('\n').length,
@@ -164,14 +167,14 @@ export function analyze(root, framework = 'express') {
     if (seen.has(key)) continue;
     seen.add(key);
     const code = g.text ? g.text.slice(g.start, g.end) : '';
-    const related = (g.related ?? []).filter((x) => x.code && x.code !== code).map((x) => `// field resolver ${x.field}: ${path.relative(root, x.file)}\n${x.code}`);
+    const related = (g.related ?? []).filter((x) => x.code && x.code !== code).map((x) => `// field resolver ${x.field}: ${rel(root, x.file)}\n${x.code}`);
     const source = [code || `// no resolver found for ${g.method.toLowerCase()} ${g.path}`, ...related].join('\n\n');
     routes.push({
       method: g.method,
       path: g.path,
       endpoint: g.endpoint,
       graphql: true,
-      file: g.file ? path.relative(root, g.file) : null,
+      file: g.file ? rel(root, g.file) : null,
       line: g.text ? lineAt(g.text, g.start) : g.line ?? null,
       localDeps: g.text ? depsOf(lang, g.text) : 0,
       handlerLines: (code || g.sdl || '').split('\n').length,

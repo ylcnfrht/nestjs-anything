@@ -20,7 +20,7 @@ export function readLock(rec) {
 
 export function sourceHash(dir) {
   const h = crypto.createHash('sha256');
-  for (const f of walk(path.resolve(dir)).sort()) h.update(path.relative(dir, f) + '\0').update(fs.readFileSync(f));
+  for (const f of walk(path.resolve(dir)).sort()) h.update(path.relative(dir, f).split(path.sep).join('/') + '\0').update(fs.readFileSync(f));
   return h.digest('hex');
 }
 
@@ -35,7 +35,7 @@ export function lockRecording(rec, { target, legacy } = {}) {
     lines: lines.length,
     sha256: sha(lines.join('\n')),
     target: target ?? prev?.target,
-    legacy: legacyDir && (path.relative(path.dirname(path.resolve(rec)), legacyDir) || '.'),
+    legacy: legacyDir && (path.relative(path.dirname(path.resolve(rec)), legacyDir).split(path.sep).join('/') || '.'),
     sourceHash: legacyDir && fs.existsSync(legacyDir) ? sourceHash(legacyDir) : prev?.sourceHash,
     lockedAt: new Date().toISOString(),
   };

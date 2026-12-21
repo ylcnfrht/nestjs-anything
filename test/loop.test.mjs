@@ -35,7 +35,7 @@ async function setup(t) {
   // The "Nest app": serves whatever expression the agent wrote to answer.js.
   const nest = path.join(dir, 'nest');
   fs.mkdirSync(nest);
-  fs.writeFileSync(path.join(nest, 'server.js'), `require('http').createServer((req, res) => { const id = Number(req.url.split('/')[2]); res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(require('./answer.js')(id))); }).listen(process.env.PORT, '127.0.0.1');\n`);
+  fs.writeFileSync(path.join(nest, 'server.js'), `require('http').createServer((req, res) => { const id = Number(req.url.split('/')[2]); res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(require('./answer.js')(id))); }).listen(process.argv[2], '127.0.0.1');\n`);
   return { dir, rec, legacyDir, nest };
 }
 
@@ -50,7 +50,7 @@ fs.appendFileSync('prompts.log', p.length + '\\n');
 `);
   const agent = 'node agent.js';
   const port = await freePort();
-  const r = await portLoop({ route: { method: 'GET', path: '/users/:id' }, legacy: legacyDir, nest, recording: rec, agent, target: `http://127.0.0.1:${port}`, start: `PORT=${port} node server.js`, rounds: 3, log: () => {} });
+  const r = await portLoop({ route: { method: 'GET', path: '/users/:id' }, legacy: legacyDir, nest, recording: rec, agent, target: `http://127.0.0.1:${port}`, start: `node server.js ${port}`, rounds: 3, log: () => {} });
   assert.equal(r.status, 'passed');
   assert.equal(r.round, 2);
   assert.equal(fs.readFileSync(path.join(nest, 'prompts.log'), 'utf8').trim().split('\n').length, 2);
@@ -61,6 +61,6 @@ test('agent loop stops when the agent edits the recording', async (t) => {
   fs.writeFileSync(path.join(nest, 'agent.js'), `require('fs').appendFileSync(${JSON.stringify(rec)}, '{}\\n');`);
   const agent = 'node agent.js';
   const port = await freePort();
-  const r = await portLoop({ route: { method: 'GET', path: '/users/:id' }, legacy: legacyDir, nest, recording: rec, agent, target: `http://127.0.0.1:${port}`, start: `PORT=${port} node server.js`, log: () => {} });
+  const r = await portLoop({ route: { method: 'GET', path: '/users/:id' }, legacy: legacyDir, nest, recording: rec, agent, target: `http://127.0.0.1:${port}`, start: `node server.js ${port}`, log: () => {} });
   assert.equal(r.status, 'tampered');
 });
