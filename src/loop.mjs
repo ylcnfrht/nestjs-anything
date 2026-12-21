@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
+import { killTree } from './lib.mjs';
 import { port } from './port.mjs';
 import { gate } from './gate.mjs';
 import { HINTS } from './compare.mjs';
@@ -54,9 +55,7 @@ async function waitUp(target, ms = 60_000, child) {
 
 function stopChild(child) {
   if (!child || child.exitCode !== null) return;
-  try {
-    process.kill(-child.pid, 'SIGKILL');
-  } catch {}
+  killTree(child.pid);
 }
 
 // port -> agent -> (re)start Nest -> gate -> feed the differences back, for up to `rounds` turns.

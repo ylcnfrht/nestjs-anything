@@ -3,6 +3,7 @@ import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { killTree } from './lib.mjs';
 import { gate } from './gate.mjs';
 
 // Small, deterministic edits a wrong port could plausibly contain. If the recording still passes with one
@@ -56,9 +57,7 @@ async function startApp(cmd, cwd, port, ms) {
   return { child, url, up: false };
 }
 const stopApp = async (child) => {
-  try {
-    process.kill(-child.pid, 'SIGKILL');
-  } catch {}
+  killTree(child.pid);
   if (child.exitCode === null && !child.signalCode) await new Promise((r) => child.once('exit', r));
 };
 

@@ -1,7 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isUtf8 } from 'node:buffer';
+import { spawnSync } from 'node:child_process';
 import { graphqlOf, isGqlRoute } from './graphql.mjs';
+
+// Stops a process started with { shell: true, detached: true } and everything it started.
+// Windows cannot signal a process group, so taskkill walks the tree instead.
+export function killTree(pid) {
+  try {
+    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' });
+    else process.kill(-pid, 'SIGKILL');
+  } catch {}
+}
 
 export const STATE_DIR = '.nestjs-anything';
 export const PORTED_FILE = path.join(STATE_DIR, 'ported.json');
