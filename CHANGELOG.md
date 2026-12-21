@@ -4,7 +4,9 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [0.1.3] – 2026-12-21
 
-README: stack diagram. No code change.
+- Fixed on Windows: `mutate`, `port --agent` and the exported test now stop the app they started (they hung before).
+- Fixed on Windows: paths in tasks and the legacy source hash use forward slashes, so a recording locked on one system checks on another.
+- README: stack diagram.
 
 ## [0.1.2] – 2026-12-21
 
