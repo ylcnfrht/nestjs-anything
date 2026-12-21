@@ -17,6 +17,8 @@ nestjs-anything records what your current backend answers, adds the inputs nobod
 
 It works with backends in **JS/TS, Java, C#, Go, Rust, Python, PHP and Ruby** (22 frameworks), checks **HTTP, GraphQL, WebSocket, socket.io and server-sent events**, runs on your machine, has **no dependencies**, no account and no telemetry.
 
+<p align="center"><a href="https://nestjs-anything.ferhatyalcin.dev"><img src="https://nestjs-anything.ferhatyalcin.dev/img/stack.png" alt="Source languages and frameworks on the left (Node.js, Bun, Deno, Java, .NET, Go, Rust, Python, PHP, Ruby) go through record, port and gate into NestJS, which runs on Node.js, Bun or Deno with the Express, Fastify or node:http adapter" width="900"></a></p>
+
 [Try it](#try-it-in-one-command) · [Proof](#proof) · [How it works](#how-it-works) · [Walkthrough](#walkthrough) · [Your stack](#your-stack) · [What a pass means](#what-a-pass-means) · [Agents](#use-it-from-an-agent) · [CI](#ci)
 
 ## Try it in one command
